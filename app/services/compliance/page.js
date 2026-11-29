@@ -83,11 +83,11 @@ const stats = [
 ];
 
 const faqs = [
-  { q: 'What is air pressure testing?', a: 'It\'s an assessment of a building\'s air tightness — also called air permeability or leakage rate — identifying uncontrolled air leakage through gaps, holes or cracks in the building fabric.' },
-  { q: 'Do I legally need this test?', a: 'Yes, for new residential and commercial constructions in England, Wales and Northern Ireland since 2006, and in Scotland since 2010, to meet design stage SAP or SBEM air permeability targets.' },
-  { q: 'What information do you need before testing?', a: 'Complete drawings including floor plans, sections, elevations and a site plan, along with the air tightness target from your design stage SAP or SBEM calculations.' },
-  { q: 'How long does the test take?', a: 'Generally no more than two hours, depending on property size and preparation. It should be carried out towards the end of the project.' },
-  { q: 'What happens if the building fails the test?', a: 'We offer consultation, on-site training and further diagnostic testing — including smoke testing, depressurisation and thermography — to pinpoint and resolve the problem areas.' },
+  { q: 'Do all new-build houses now require a Part L air pressure test?', a: 'Yes. The historic plot-sampling exemption has been removed in England, so every new-build dwelling requires a physical air tightness test before Building Control completion sign-off.' },
+  { q: 'What drawings do you need before testing?', a: 'We require scaled architectural floor plans, elevations, and cross-sections together with your design-stage SAP or SBEM Design Air Permeability target.' },
+  { q: 'When should the blower door test be booked?', a: 'Book at final fix once external windows and doors are fitted, skirting boards and service penetrations are sealed, sockets are installed, and all waste traps are filled with water.' },
+  { q: 'What happens if a plot fails the initial air test?', a: 'Our engineer uses smoke pencils and thermal imaging to pinpoint draughts so your site team can seal them immediately for a same-visit re-test.' },
+  { q: 'What is included in the Landlord Compliance Bundle for existing homes?', a: 'It combines a 10-year Domestic EPC, a 5-year NICEIC EICR, and a 2D RICS floor plan into a single coordinated visit at up to 15% off individual rates.' },
 ];
 
 export default function AirTestingPage() {
@@ -118,14 +118,12 @@ export default function AirTestingPage() {
                   PART L COMPLIANCE
                 </p>
                 <h1 className={`font-sans text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white mb-6 leading-tight transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-                  Part L Air Leakage
+                  Part L Air Leakage Testing of Buildings
                   <br />
-                  <span className="text-gold">Testing of Buildings</span>
+                  <span className="text-gold">&amp; Landlord Compliance Bundles</span>
                 </h1>
                 <p className={`text-white/85 text-lg max-w-xl mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-                  Air pressure testing evaluates a building's air tightness — identifying
-                  uncontrolled leakage through gaps, holes or cracks that impact energy
-                  efficiency and increase running costs.
+                  Part L Air Tightness Testing (blower door or air permeability testing) measures uncontrolled air leakage through a building's external fabric at 50 Pascals (m3/(h.m2) at 50Pa) to demonstrate compliance with Building Regulations Approved Document L (Part L1A & L2A). Under updated Part L rules in England, 100% of new-build dwellings must undergo physical pressure testing and achieve 8.0 m3/(h.m2) at 50Pa or lower (or the tighter Design Air Permeability target in the SAP 10.2 calculation, typically 3.0 to 5.0). Our ATTMA TS L1/L2 engineers also provide on-site smoke pencil diagnostics, sustained -50Pa depressurisation walks, and infrared thermography if leaks need sealing on the spot. Alongside new-build testing, existing residential landlords can book our discounted EPC + EICR + Floor Plan Compliance Bundles with regional pricing pulled live from Admin.
                 </p>
 
                 <div className={`flex flex-wrap gap-4 transition-all duration-700 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
@@ -179,9 +177,7 @@ export default function AirTestingPage() {
               <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">HOW IT'S DONE</p>
               <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy mb-5">The Testing Process</h2>
               <p className="text-navy/60 leading-relaxed">
-                Once you or your architects provide complete drawings — floor plans, sections,
-                elevations and a site plan — we use your design stage SAP or SBEM air tightness
-                target as the benchmark for testing.
+                We require scaled architectural floor plans, elevations, and cross-sections together with your design stage SAP or SBEM Design Air Permeability target.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -286,7 +282,7 @@ export default function AirTestingPage() {
           <div className="max-w-content mx-auto px-6 max-w-3xl">
             <div className="text-center mb-14">
               <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">FAQS</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Air Testing Questions Answered</h2>
+              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Frequently Asked Questions</h2>
             </div>
             <div className="space-y-3">
               {faqs.map((item, i) => {

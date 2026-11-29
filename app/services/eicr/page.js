@@ -63,13 +63,14 @@ const whoNeeds = [
 ];
 
 const faultCodes = [
-  { code: 'C1', desc: 'Danger present — risk of injury. Immediate remedial action required.' },
-  { code: 'C2', desc: 'Potentially dangerous — urgent remedial action required.' },
-  { code: 'C3', desc: 'Improvement recommended — not a safety risk but worth addressing.' },
+  { code: 'C1', desc: 'Danger Present: immediate risk of electric shock or fire. Result: UNSATISFACTORY. Electrician makes safe immediately onsite; permanent repair within 28 days.' },
+  { code: 'C2', desc: 'Potentially Dangerous: urgent remedial action required (e.g. missing RCD protection or earth bonding). Result: UNSATISFACTORY. Landlord must arrange remedial repair within 28 days of the inspection.' },
+  { code: 'FI', desc: 'Further Investigation Required: concealed anomalous reading needing tracing. Result: UNSATISFACTORY. Must be investigated and resolved within 28 days.' },
+  { code: 'C3', desc: 'Improvement Recommended: minor non-compliance with newest 18th Edition, safe for continued use. Result: SATISFACTORY. Advisory only; your EICR passes and no mandatory work is required.' },
 ];
 
 const steps = [
-  { title: 'Book Your Slot', desc: 'Schedule an appointment online — same-day slots often available.' },
+  { title: 'Book Your Slot', desc: 'Schedule an appointment online, same-day slots often available.' },
   { title: 'Electrician Inspects', desc: 'A qualified NICEIC electrician tests every circuit in the property.' },
   { title: 'Certificate Issued', desc: 'Your EICR is delivered digitally within 24-48 hours of the inspection.' },
 ];
@@ -82,11 +83,12 @@ const stats = [
 ];
 
 const faqs = [
-  { q: 'How often do I need an EICR?', a: 'Rental properties require a new EICR every 5 years or at each change of tenancy. Owner-occupied homes are recommended every 10 years.' },
-  { q: 'What if faults are found?', a: 'We\'ll clearly explain any C1/C2 issues and can arrange remedial electrical work through our trusted partners.' },
-  { q: 'Is this the same as PAT testing?', a: 'No — EICR covers the fixed wiring and installation, while PAT testing covers portable appliances separately.' },
-  { q: 'What\'s the difference between C1, C2 and C3?', a: 'C1 means immediate danger, C2 means urgent action needed, and C3 is simply a recommended improvement — not a safety risk.' },
-  { q: 'Do I need an EICR to sell a house?', a: 'It isn\'t legally required to sell, but many buyers and mortgage lenders now expect one as part of due diligence.' },
+  { q: 'How often do landlords legally need an EICR?', a: 'Private landlords and HMO operators in England must renew their EICR at least every 5 years, supply it to existing tenants within 28 days, to new tenants before move-in, and to the local council within 7 days if requested.' },
+  { q: 'How long does an EICR inspection take and will the power be turned off?', a: 'A typical 1 to 3 bedroom property takes 1 to 2 hours. Dead testing requires isolating the main switch at the fuse board for roughly 30 to 45 minutes, and our electrician always gives advance warning.' },
+  { q: 'What happens if my property gets an Unsatisfactory EICR?', a: 'You have 28 days to complete any C1, C2, or FI repairs. Once rectified, our electrician issues a Minor Works or Electrical Installation Certificate that confirms compliance without you needing to pay for a full second EICR.' },
+  { q: 'Does an older plastic consumer unit automatically fail an EICR?', a: 'No. If a plastic fuse board is undamaged, has working RCD protection, and is not beneath a wooden staircase or sole escape route, it normally receives a Code C3 advisory pass.' },
+  { q: 'What is the difference between an EICR and PAT testing?', a: 'An EICR tests the fixed wiring built into the property, whereas PAT testing checks portable plug-in appliances (kettles, fridges, washing machines). Both can be booked together in one visit.' },
+  { q: 'Do homeowners need an EICR when buying or selling?', a: 'While not a statutory requirement for a sale, solicitors and surveyors often request an EICR on older properties before exchange of contracts.' },
 ];
 
 export default function EicrPage() {
@@ -117,13 +119,12 @@ export default function EicrPage() {
           EICR REPORTS
         </p>
         <h1 className={`font-sans text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white mb-6 leading-tight transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          Electrical Safety
+          NICEIC-Registered EICR Electrical
           <br />
-          <span className="text-gold">You Can Certify</span>
+          <span className="text-gold">Safety Reports Across the UK</span>
         </h1>
         <p className={`text-white/85 text-lg max-w-xl mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          Full Electrical Installation Condition Reports from NICEIC-registered electricians —
-          protecting tenants, homeowners and properties alike.
+          An EICR (Electrical Installation Condition Report) is a thorough safety inspection of a building's fixed wiring, consumer unit (fuse board), protective earthing, sockets, and lighting circuits carried out to BS 7671 (IET 18th Edition) standards. Under the Electrical Safety Standards in the Private Rented Sector (England) Regulations 2020, private landlords must obtain a Satisfactory EICR at least every 5 years or face local council penalties of up to £30,000.
         </p>
 
         <div className={`flex flex-wrap gap-4 transition-all duration-700 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
@@ -144,7 +145,7 @@ export default function EicrPage() {
     </div>
   </div>
 
-  {/* Feature strip — plain, dominant icon + text, no card background */}
+  {/* Feature strip, plain, dominant icon + text, no card background */}
   <div className="relative z-10 max-w-content mx-auto px-6 pb-14">
     <div
       className={`grid sm:grid-cols-3 gap-8 transition-all duration-700 delay-500 ${
@@ -189,9 +190,9 @@ export default function EicrPage() {
             </div>
             <div className="bg-navy-dark rounded-2xl p-10">
               <Zap size={32} className="text-gold mb-4" />
-              <h3 className="text-white font-bold text-2xl mb-3">Fast-Tracked for Landlords</h3>
+              <h3 className="text-white font-bold text-2xl mb-3">Location Pricing Guide</h3>
               <p className="text-white/60 mb-6 leading-relaxed">
-                Facing a tenancy deadline? We offer priority booking to keep you legally compliant on time.
+                Regional EICR pricing is populated dynamically from Admin by location, bedroom count, and number of circuits across all 10 UK city hubs.
               </p>
               <Link href="/booking" className="inline-flex items-center gap-2 bg-gold text-navy font-bold text-sm tracking-wide px-6 py-3.5 rounded hover:bg-gold-light transition-colors duration-200">
                 BOOK NOW <ArrowRight size={16} />
@@ -205,9 +206,9 @@ export default function EicrPage() {
           <div className="max-w-content mx-auto px-6">
             <div className="text-center max-w-xl mx-auto mb-16">
               <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">UNDERSTANDING YOUR REPORT</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">What the Fault Codes Mean</h2>
+              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">EICR Observation Codes Explained (C1, C2, FI &amp; C3)</h2>
             </div>
-            <div className="grid sm:grid-cols-3 gap-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {faultCodes.map((f) => (
                 <div key={f.code} className="border border-navy/10 rounded-xl p-7 text-center">
                   <p className="text-4xl font-extrabold text-gold-dark mb-3">{f.code}</p>
@@ -280,7 +281,7 @@ export default function EicrPage() {
                           <div className="max-w-content mx-auto px-6 max-w-3xl">
                             <div className="text-center mb-14">
                               <p className="text-gold-dark text-sm font-bold tracking-[0.3em] mb-3">FAQS</p>
-                              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">EICR Questions Answered</h2>
+                              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Frequently Asked Questions About EICRs</h2>
                             </div>
                             <div className="space-y-3">
                               {faqs.map((item, i) => {

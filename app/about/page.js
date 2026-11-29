@@ -49,9 +49,9 @@ function Counter({ value, suffix }) {
 }
 
 const values = [
-  { title: 'Integrity', desc: 'Honest assessments, no shortcuts, no inflated reports — just accurate compliance you can rely on.', Icon: ShieldCheck },
+  { title: 'Integrity', desc: 'Honest assessments, no shortcuts, no inflated reports, just accurate compliance you can rely on.', Icon: ShieldCheck },
   { title: 'Precision', desc: 'Every certificate follows strict RICS and government-accredited standards to the letter.', Icon: Target },
-  { title: 'Accessibility', desc: 'Transparent, fixed pricing with no hidden fees — quality compliance shouldn\'t cost a fortune.', Icon: PoundSterling },
+  { title: 'Accessibility', desc: 'Transparent, fixed pricing with no hidden fees, quality compliance shouldn\'t cost a fortune.', Icon: PoundSterling },
   { title: 'Local Focus', desc: 'We know Manchester\'s housing stock inside out, from Victorian terraces to new-build apartments.', Icon: MapPin },
 ];
 
@@ -69,8 +69,8 @@ const whatWeDo = [
 ];
 
 const approach = [
-  'We book you in fast — most appointments confirmed within 24 hours of enquiry',
-  'One assessor, start to finish — no handoffs, no repeated explanations',
+  'We book you in fast, most appointments confirmed within 24 hours of enquiry',
+  'One assessor, start to finish, no handoffs, no repeated explanations',
   'Every report double-checked before it reaches your inbox',
   'Plain-English write-ups so you actually understand what you\'re looking at',
   'A real phone number and a real person if you have questions afterward',
@@ -211,7 +211,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* STATS — count-up on first view */}
+        {/* STATS, count-up on first view */}
         <section className="bg-white py-20 border-b border-navy/5">
           <div className="max-w-content mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-10">
             {stats.map(({ value, suffix, label, Icon }) => (

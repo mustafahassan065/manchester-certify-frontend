@@ -49,10 +49,10 @@ function Counter({ value, suffix }) {
 }
 
 const services = [
-  { slug: 'epc', code: 'EPC', title: 'Energy Performance Certificates', desc: 'A legal requirement for selling or letting any property. Our assessors deliver accurate, compliant EPCs fast.', Icon: Home },
-  { slug: 'eicr', code: 'EICR', title: 'Electrical Installation Condition Reports', desc: 'Full electrical safety testing and certification for landlords, homeowners and businesses.', Icon: Zap },
-  { slug: 'floor-plans', code: 'FLOOR PLANS', title: 'Floor Plan Services', desc: 'Precise, professionally drawn floor plans for sales listings, lettings and planning applications.', Icon: LayoutGrid },
-  { slug: 'compliance', code: 'AIR TESTING', title: 'Part L Air Leakage Testing', desc: 'Air pressure testing to confirm your building meets Part L air tightness and compliance standards.', Icon: Wind }
+  { slug: 'epc', code: 'EPC', title: 'EPC Certificates', desc: 'Mandatory before marketing any home or commercial unit for sale or rent; rentals must meet MEES Band E+. Validity: 10 Years on GOV.UK Register. Delivery: 24 to 48 Hours.', Icon: Home },
+  { slug: 'eicr', code: 'EICR', title: 'EICR Reports', desc: 'Mandatory every 5 years for private rentals & HMOs (PRS Regulations 2020); 10 years for homeowners. Validity: 5 Years (Rental) / 10 Years (Home). Delivery: 24 to 48 Hours.', Icon: Zap },
+  { slug: 'floor-plans', code: 'FLOOR PLANS', title: 'RICS Floor Plans', desc: 'Sales/lettings portals, Council HMO licence applications & HM Land Registry lease registrations. Validity: Permanent (until altered). Delivery: 24 to 48 Hours.', Icon: LayoutGrid },
+  { slug: 'compliance', code: 'AIR TESTING', title: 'Part L Air Testing & Bundles', desc: 'Mandatory Building Regulations Approved Document L1A/L2A sign-off for new builds, plus combined landlord bundles. Validity: Building Control Completion. Delivery: Within 24 Hours.', Icon: Wind },
 ];
 
 const process = [
@@ -63,25 +63,25 @@ const process = [
 ];
 
 const whyUs = [
-  'Fixed, transparent pricing on every service — no hidden fees',
+  'Fixed, transparent pricing on every service, no hidden fees',
   'Fully accredited, insured assessors for every job',
   'Fast turnaround, with same-day slots often available',
   'A single team you can call for any compliance need',
 ];
 
 const stats = [
-  { value: 1000, suffix: '+', label: 'Happy Clients', Icon: Users },
-  { value: 5000, suffix: '+', label: 'Reports Delivered', Icon: FileText },
-  { value: 10, suffix: '+', label: 'Years Experience', Icon: Building2 },
-  { value: 4, suffix: '.9★', label: 'Customer Rated', Icon: Star },
+  { value: 250, suffix: '+', label: 'Happy Clients', Icon: Users },
+  { value: 900, suffix: '+', label: 'Reports Completed', Icon: FileText },
+  { value: 5, suffix: '+', label: 'Years Experience', Icon: Building2 },
+  { value: 4, suffix: '.9/5', label: 'Customer Rated', Icon: Star },
 ];
 
 const faqs = [
-  { q: 'Which service do I actually need?', a: 'If you\'re selling or letting, you\'ll need an EPC. Landlords also require an EICR. Selling agents often request a floor plan too — or bundle all three with our compliance package.' },
-  { q: 'Can I book more than one service at once?', a: 'Yes — many clients combine EPC, EICR and floor plan into a single visit through our compliance package, saving time and money.' },
-  { q: 'How quickly can you turn a service around?', a: 'Most reports are delivered within 24-48 hours of the appointment, with same-day service available in some areas.' },
-  { q: 'Do you serve commercial properties?', a: 'Yes — all four services are available for residential, commercial and mixed-use properties.' },
-  { q: 'Is pricing the same across all services?', a: 'Pricing varies by service and property size, but is always fixed and quoted upfront before you book.' },
+  { q: 'Which compliance certificates do I need when selling a house?', a: 'You legally require a valid EPC before marketing your home for sale, and most estate agents recommend a 2D RICS floor plan to maximise buyer enquiries.' },
+  { q: 'Which certificates are legally required for UK landlords?', a: 'Landlords in England must hold an EPC rated Band E or above, a satisfactory 5-year EICR electrical report, and an annual Gas Safety Certificate (CP12) if gas is connected.' },
+  { q: 'Can I bundle multiple certificates into a single visit?', a: 'Yes. Combining an EPC, EICR, and Floor Plan reduces tenant disruption and saves up to 15% compared to booking separately.' },
+  { q: 'Do you inspect commercial and mixed-use buildings?', a: 'Yes. We provide Level 3 and 4 Non-Domestic SBEM EPCs, 3-phase commercial EICRs, commercial NIA/GIA floor plans, and Part L2A air testing nationwide.' },
+  { q: 'How are your regional prices calculated?', a: 'Prices are set dynamically in our system by city, property type, and bedroom count or floor area (m2), so you always see your exact fixed fee before booking.' },
 ];
 
 export default function ServicesPage() {
@@ -109,11 +109,12 @@ export default function ServicesPage() {
               OUR SERVICES
             </p>
             <h1 className={`font-sans text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white mb-6 leading-tight transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              Everything Your Property<br /><span className="text-gold">Needs to Stay Compliant</span>
+              Complete Property Compliance &amp; Certification
+              <br />
+              <span className="text-gold">Services Across the UK</span>
             </h1>
             <p className={`text-white/85 text-lg max-w-2xl mx-auto mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              From EPCs to full compliance packages, our accredited assessors cover every
-              certificate you're legally required to have — with fast turnarounds and fair pricing.
+              Whether you are putting a family home on the market, preparing a buy-to-let or HMO for new tenants, managing a commercial lease, or signing off a new-build plot with Building Control, Manchester Certify delivers all four core statutory services under one roof.
             </p>
             <div className={`transition-all duration-700 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
               <Link href="/booking" className="inline-flex items-center gap-2 bg-gold text-navy font-bold text-sm tracking-wide px-8 py-4 rounded-md hover:bg-gold-light transition-colors duration-300">
@@ -224,7 +225,7 @@ export default function ServicesPage() {
           <div className="max-w-content mx-auto px-6 max-w-3xl">
             <div className="text-center mb-14">
               <p className="text-gold-dark text-sm font-bold tracking-[0.3em] mb-3">FAQS</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Service Questions Answered</h2>
+              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Service Selection Questions Answered</h2>
             </div>
             <div className="space-y-3">
               {faqs.map((item, i) => {

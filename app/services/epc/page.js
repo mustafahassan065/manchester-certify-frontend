@@ -57,36 +57,43 @@ const included = [
 ];
 
 const whoNeeds = [
-  { title: 'Selling a Property', desc: 'Legally required before you can market your home for sale.', Icon: Scale },
-  { title: 'Letting a Property', desc: 'Landlords must provide a valid EPC to tenants before move-in.', Icon: Home },
-  { title: 'New Builds', desc: 'Required for building regulations completion on any new construction.', Icon: FileCheck },
+  { title: 'Essential Elements of an EPC', desc: 'Every certificate lodged on the GOV.UK EPC Register includes your current and potential SAP rating (1 to 100 points), 3-year estimated energy costs, element-by-element fabric grades, CO2 emissions, costed upgrade recommendations, and your unique 20-digit Report Reference Number (RRN).', Icon: Scale },
+  { title: 'Legal Penalties for Non-Compliance', desc: 'Marketing a home without a valid EPC carries a £200 Trading Standards penalty, while letting a residential property rated Band F or G in breach of MEES regulations carries council fines of up to £5,000 per property (and up to £150,000 for commercial buildings).', Icon: Home },
+  { title: 'How Much Does an EPC Cost by UK Location?', desc: 'EPC prices depend on your city, whether the building is domestic or commercial, and the number of bedrooms or square metres. Our online booking calculator pulls live pricing directly from Admin for Greater London (Studio £34 | Up to 2 Beds £64 | Up to 4 Beds £69), Manchester (£36 / £59 / £67), Birmingham (£36 / £59 / £67), Liverpool (£36 / £59 / £65), Leeds (£36 / £49 / £59), Sheffield (£36 / £49 / £59), Cardiff (£55 / £67 / £75), Bristol (£59 / £64 / £69), Edinburgh (£67 / £75 / £84), and Newcastle (£36 / £67 / £69).', Icon: FileCheck },
 ];
 
 const steps = [
   { title: 'Book Your Slot', desc: 'Choose a convenient appointment time online in under two minutes.' },
-  { title: 'Assessor Visits', desc: 'A DEA-accredited assessor surveys the property — takes 30-60 minutes.' },
+  { title: 'Assessor Visits', desc: 'A DEA-accredited assessor surveys the property, takes 30-60 minutes.' },
   { title: 'Report Delivered', desc: 'Your EPC lands in your inbox within 24-48 hours, ready to use.' },
 ];
 
 const ratingBands = [
-  { band: 'A-B', desc: 'Highly efficient — top-tier rating, often seen in new builds.' },
-  { band: 'C-D', desc: 'The most common range for existing UK housing stock.' },
-  { band: 'E-G', desc: 'Below the minimum standard required to legally let a property.' },
+  { band: 'Band A', desc: 'SAP Points 92 - 100. Exceptional efficiency; modern low-carbon homes with heat pumps and solar PV.' },
+  { band: 'Band B', desc: 'SAP Points 81 - 91. High efficiency; standard for new-build houses and apartments built under recent Part L rules.' },
+  { band: 'Band C', desc: 'SAP Points 69 - 80. Good efficiency; the UK Government\'s planned minimum standard for private rentals from 1 October 2030.' },
+  { band: 'Band D', desc: 'SAP Points 55 - 68. UK national average for upgraded Victorian, Edwardian, and post-war properties.' },
+  { band: 'Band E', desc: 'SAP Points 39 - 54. Minimum Legal Rental Threshold under current MEES rules in England and Wales.' },
+  { band: 'Band F', desc: 'SAP Points 21 - 38. Sub-Standard for Letting: cannot be rented unless upgraded or covered by a registered MEES exemption.' },
+  { band: 'Band G', desc: 'SAP Points 1 - 20. Lowest efficiency (Illegal to Let); requires immediate insulation or heating upgrades before letting.' },
 ];
 
 const stats = [
   { value: 500, suffix: '+', label: 'EPCs Issued', Icon: FileCheck },
   { value: 24, suffix: 'hrs', label: 'Avg. Turnaround', Icon: Clock },
   { value: 250, suffix: '+', label: 'Landlords Served', Icon: Users },
-  { value: 2, suffix: ' Bands', label: 'Avg. Gain Identified', Icon: TrendingUp },
+  { value: 1, suffix: '-2 Bands', label: 'Avg. Gain Identified', Icon: TrendingUp },
 ];
 
 const faqs = [
-  { q: 'How long is an EPC valid for?', a: 'An EPC is valid for 10 years from the date of assessment.' },
-  { q: 'What happens if I don\'t have one?', a: 'Selling or letting without a valid EPC can result in a fine of up to £5,000 from Trading Standards.' },
-  { q: 'Can a low rating be improved?', a: 'Yes — your report includes tailored recommendations to boost your rating and reduce running costs.' },
-  { q: 'What is the minimum rating to let a property?', a: 'Rental properties in England and Wales must currently have a minimum EPC rating of E, with proposed changes tightening this further.' },
-  { q: 'Do I need a new EPC if I already have one?', a: 'Only if your current EPC has expired (over 10 years old) or you\'ve made significant changes to the property since it was issued.' },
+  { q: 'Is an EPC a legal requirement in the UK?', a: 'Yes. A valid EPC is legally required whenever a residential or commercial property is built, sold, or rented, and must be commissioned before marketing begins.' },
+  { q: 'How long does an EPC certificate last?', a: 'An EPC remains legally valid on the official government register for 10 years and can be reused for multiple sales or tenancies within that period.' },
+  { q: 'Can my property fail an EPC inspection?', a: 'Home sellers cannot fail an EPC (any grade A to G satisfies a sale), but private rental properties in England and Wales must achieve Band E or higher under MEES rules unless a valid exemption is registered.' },
+  { q: 'What does the assessor check during the visit?', a: 'The assessor inspects every room to take laser measurements and check wall construction, loft insulation depth, window glazing, boiler/heat pump models, heating controls, and fixed LED lighting.' },
+  { q: 'How can I check if my property already has an EPC?', a: 'You can search your postcode for free on the official GOV.UK Find an Energy Certificate register, or contact our team and we will check it for you.' },
+  { q: 'Do Listed Buildings need an EPC?', a: 'Listed buildings are only exempt insofar as energy upgrades would unacceptably alter their historic character; solicitors normally advise getting an EPC first to confirm which recommendations apply.' },
+  { q: 'What are MEES exemptions and the £3,500 cost cap?', a: 'If a rental property scores Band F or G and the cheapest upgrade exceeds £3,500 (including VAT), or you spend £3,500 without reaching Band E, you can register a 5-year exemption on the PRS Exemptions Register.' },
+  { q: 'Can I book a same-day EPC assessment?', a: 'Yes. Priority same-day and next-day slots are available across Manchester, London, Birmingham, and major UK cities, with digital certificates delivered within 24 to 48 hours.' },
 ];
 
 export default function EpcPage() {
@@ -117,13 +124,12 @@ export default function EpcPage() {
           EPC CERTIFICATES
         </p>
         <h1 className={`font-sans text-3xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white mb-5 sm:mb-6 leading-[1.15] sm:leading-tight transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          Energy Performance
+          Book Your Energy Performance Certificate (EPC) Online Today
           <br />
-          <span className="text-gold">Certificates, Done Right</span>
+          <span className="text-gold">Accredited UK Service</span>
         </h1>
         <p className={`text-white/85 text-base sm:text-lg max-w-xl mb-7 sm:mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          A legal requirement for every sale and letting. Fast, accurate assessments from fully
-          accredited domestic energy assessors, with clear recommendations to improve your rating.
+          An Energy Performance Certificate (EPC) rates a property's energy efficiency from Band A (most efficient) to Band G (least efficient) and records its estimated running costs and CO2 emissions. During a 30 to 45 minute visit, an accredited energy assessor checks your heating system, loft and wall insulation, window glazing, and lighting, and provides practical steps to improve your score. Under UK law, a valid EPC is required whenever a residential or commercial property is built, sold, or rented, and stays active on the official government register for 10 years.
         </p>
 
         <div className={`flex flex-wrap gap-3 sm:gap-4 transition-all duration-700 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
@@ -175,10 +181,10 @@ export default function EpcPage() {
         <section className="bg-white py-16 border-t border-navy/5">
           <div className="max-w-content mx-auto px-6">
             <div className="text-center max-w-xl mx-auto mb-16">
-              <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">UNDERSTANDING YOUR RATING</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">What the Letters Mean</h2>
+              <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">EFFICIENCY STANDARD &amp; UK LEGAL LETTING STATUS</p>
+              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">EPC Rating Bands (A to G) &amp; MEES 2030 Rules</h2>
             </div>
-            <div className="grid sm:grid-cols-3 gap-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {ratingBands.map((r) => (
                 <div key={r.band} className="border border-navy/10 rounded-xl p-7 text-center">
                   <p className="text-4xl font-extrabold text-gold-dark mb-3">{r.band}</p>
@@ -193,8 +199,8 @@ export default function EpcPage() {
         <section className="bg-navy-dark py-24">
           <div className="max-w-content mx-auto px-6">
             <div className="text-center max-w-xl mx-auto mb-16">
-              <p className="text-gold text-sm font-bold tracking-[0.3em] mb-3">WHO NEEDS AN EPC</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white">Is This Certificate For You?</h2>
+              <p className="text-gold text-sm font-bold tracking-[0.3em] mb-3">WHAT EVERY VALID EPC INCLUDES</p>
+              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white">Essential Elements of an EPC &amp; Legal Penalties</h2>
             </div>
             <div className="grid sm:grid-cols-3 gap-8">
               {whoNeeds.map(({ title, desc, Icon }) => (
@@ -251,7 +257,7 @@ export default function EpcPage() {
                   <div className="max-w-content mx-auto px-6 max-w-3xl">
                     <div className="text-center mb-14">
                       <p className="text-gold-dark text-sm font-bold tracking-[0.3em] mb-3">FAQS</p>
-                      <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">EPC Questions Answered</h2>
+                      <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Frequently Asked Questions About EPC Certificates</h2>
                     </div>
                     <div className="space-y-3">
                       {faqs.map((item, i) => {

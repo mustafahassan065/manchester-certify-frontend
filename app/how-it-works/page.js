@@ -49,15 +49,15 @@ function Counter({ value, suffix }) {
 }
 
 const steps = [
-  { num: '01', title: 'Book Online in Minutes', Icon: CalendarCheck, desc: 'Choose your service — EPC, EICR, floor plan or full compliance package — and pick a date and time that suits you. No account needed, no long forms.' },
-  { num: '02', title: 'Assessor Visits Your Property', Icon: ClipboardCheck, desc: 'A fully qualified, insured assessor arrives on time and carries out the assessment. Most visits take between 30 and 90 minutes depending on the service.' },
-  { num: '03', title: 'Report Reviewed & Finalised', Icon: FileCheck2, desc: 'Every report is quality-checked before it goes out — no rushed jobs, no errors, no ambiguity about what your certificate means.' },
-  { num: '04', title: 'Delivered Straight to Your Inbox', Icon: Send, desc: 'Your finished certificate or report is emailed as a digital PDF, typically within 24-48 hours, ready to use immediately.' },
+  { num: '01', title: 'Book Online in Minutes', Icon: CalendarCheck, desc: 'Choose your service and postcode to view your Admin-backed fixed regional price and pick an appointment window.' },
+  { num: '02', title: 'Assessor Visits Your Property', Icon: ClipboardCheck, desc: 'Our accredited DEA, NICEIC, RICS, or ATTMA specialist visits your property (or collects keys free of charge from your letting agent).' },
+  { num: '03', title: 'Report Reviewed & Finalised', Icon: FileCheck2, desc: 'Every report passes a two-stage quality audit and is lodged on the official statutory register.' },
+  { num: '04', title: 'Delivered Straight to Your Inbox', Icon: Send, desc: 'Your digital PDF certificate arrives in your inbox within 24 to 48 hours.' },
 ];
 
 const expect = [
   { q: 'Same-day appointments', a: 'Available in most areas for urgent EPC and EICR needs.' },
-  { q: 'Fixed, upfront pricing', a: 'You\'ll know the exact cost before you book — no surprises on invoice day.' },
+  { q: 'Fixed, upfront pricing', a: 'You\'ll know the exact cost before you book, no surprises on invoice day.' },
   { q: 'Fully accredited assessors', a: 'Every visit is carried out by a DEA, NICEIC or RICS-standard professional.' },
   { q: 'Ongoing support', a: 'Questions about your report? Our team is a phone call away.' },
 ];
@@ -71,10 +71,10 @@ const stats = [
 
 const faqs = [
   { q: 'How far in advance should I book?', a: 'Most areas offer next-day or same-day slots, but booking a few days ahead guarantees your preferred time.' },
-  { q: 'Do I need to be home for the appointment?', a: 'For residential EPCs and EICRs, yes — access to the property is required. For commercial units, key holders can arrange access instead.' },
-  { q: 'What if I need to reschedule?', a: 'No problem — contact us at least 24 hours ahead and we\'ll find a new slot at no extra charge.' },
-  { q: 'How is the report delivered?', a: 'As a digital PDF sent straight to your email, usually within 24-48 hours of the appointment.' },
-  { q: 'Can I book more than one service at once?', a: 'Yes — many clients bundle EPC, EICR and floor plan into a single visit through our compliance package.' },
+  { q: 'Do I need to attend in person?', a: 'For residential EPCs and EICRs, access to the property is required. We can also collect keys free of charge from your letting agent, and for commercial units key holders can arrange access instead.' },
+  { q: 'Can I reschedule free with 24 hours\' notice?', a: 'Yes. Contact us at least 24 hours ahead and we will find a new slot at no extra charge.' },
+  { q: 'How do I pay and receive my report?', a: 'Your fixed price is shown when you book online. Your digital PDF certificate is then emailed straight to your inbox within 24 to 48 hours of the appointment.' },
+  { q: 'Can you copy my solicitor or estate agent directly?', a: 'Yes. Add your solicitor\'s or estate agent\'s email address when you book and we will copy them in when your certificate is issued.' },
 ];
 
 export default function HowItWorksPage() {
@@ -102,7 +102,9 @@ export default function HowItWorksPage() {
               HOW IT WORKS
             </p>
             <h1 className={`font-sans text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white mb-6 leading-tight transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              From Booking to Certificate<br /><span className="text-gold">in Four Simple Steps</span>
+              From Online Booking to Accredited Certificate
+              <br />
+              <span className="text-gold">in Four Simple Steps</span>
             </h1>
             <p className={`text-white/85 text-lg max-w-2xl mx-auto mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
               No confusing processes, no chasing paperwork. Here's exactly what happens from the
@@ -139,7 +141,7 @@ export default function HowItWorksPage() {
           </div>
         </section>
 
-        {/* STATS — count-up on first view */}
+        {/* STATS, count-up on first view */}
         <section className="bg-white py-20 border-y border-navy/5">
           <div className="max-w-content mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-10">
             {stats.map(({ value, suffix, label, Icon }) => (
@@ -182,7 +184,7 @@ export default function HowItWorksPage() {
           <div className="max-w-content mx-auto px-6 max-w-3xl">
             <div className="text-center mb-14">
               <p className="text-gold-dark text-sm font-bold tracking-[0.3em] mb-3">FAQS</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Booking &amp; Process Questions</h2>
+              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">How It Works FAQs</h2>
             </div>
             <div className="space-y-3">
               {faqs.map((item, i) => {

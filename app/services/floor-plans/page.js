@@ -53,7 +53,7 @@ const included = [
   'Accurate room dimensions and total floor area (sq ft / sq m)',
   'Compass orientation and furniture layout on request',
   'High-resolution files ready for property listings',
-  'Fast turnaround — most plans delivered within 48 hours',
+  'Fast turnaround, most plans delivered within 48 hours',
 ];
 
 const whoNeeds = [
@@ -63,9 +63,10 @@ const whoNeeds = [
 ];
 
 const formats = [
-  { title: '2D Standard', desc: 'Clean line-drawn plan with room labels and dimensions — our most popular option.' },
-  { title: '3D Rendered', desc: 'A visual, furnished 3D layout that helps buyers picture the space instantly.' },
-  { title: 'Planning-Grade', desc: 'Precision plans formatted to meet local council planning application requirements.' },
+  { title: '2D Marketing Plans', desc: 'Portal studies show listings with a clear floor plan generate up to 30% more buyer and tenant enquiries.' },
+  { title: '3D Furnished Plans', desc: 'Finished PNG, JPG, and vector PDF files emailed within 24 to 48 hours.' },
+  { title: 'Council HMO Licensing Floor Plans', desc: 'Verifying statutory 6.51 m2 single and 10.22 m2 double bedroom minimums, FD30s fire doors, and smoke alarms.' },
+  { title: 'HM Land Registry Practice Guide 40 Lease Plans', desc: '1:100/1:200 scale with 1:1250 OS location map.' },
 ];
 
 const steps = [
@@ -82,11 +83,11 @@ const stats = [
 ];
 
 const faqs = [
-  { q: 'How long does a floor plan take?', a: 'Most floor plans are delivered within 24-48 hours of the site visit.' },
-  { q: 'Can you do 3D floor plans?', a: 'Yes, we offer 3D and furnished floor plans as an add-on for an enhanced listing.' },
-  { q: 'Do you cover commercial properties?', a: 'Absolutely — we produce floor plans for residential, commercial and mixed-use properties.' },
-  { q: 'What file formats do you provide?', a: 'High-resolution PNG and PDF as standard, with editable CAD files available on request.' },
-  { q: 'Can floor plans be used for planning applications?', a: 'Yes — our planning-grade plans are formatted to meet local council submission requirements.' },
+  { q: 'How long does a floor plan survey take on-site?', a: 'Laser measuring takes 20 to 40 minutes for an average 1 to 4 bedroom home, with finished PNG, JPG, and vector PDF files emailed within 24 to 48 hours.' },
+  { q: 'What does RICS Property Measurement (GIA / IPMS) compliance mean?', a: 'It guarantees that internal floor areas, garages, and restricted head-height zones under 1.5m are measured consistently to Royal Institution of Chartered Surveyors standards.' },
+  { q: 'Can I combine a Floor Plan and an EPC in one appointment?', a: 'Yes. Our surveyor completes both during a single 45-minute visit, saving you money and ensuring your Rightmove floor area matches your EPC certificate.' },
+  { q: 'Do your HMO floor plans meet local council licensing rules?', a: 'Yes. Every HMO plan plots exact bedroom square metres, ceiling heights, fire escape routes, FD30s doors, emergency lighting, and interlinked detectors.' },
+  { q: 'Do you provide editable CAD (.dwg) files and agency branding?', a: 'Yes. Custom estate agency logos and colours are included at no extra cost, and editable AutoCAD (.dwg / .dxf) files can be added during booking.' },
 ];
 
 export default function FloorPlansPage() {
@@ -117,13 +118,12 @@ export default function FloorPlansPage() {
           FLOOR PLAN SERVICES
         </p>
         <h1 className={`font-sans text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white mb-6 leading-tight transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          Accurate Floor Plans
+          Accurate, Laser-Measured RICS Floor Plans
           <br />
-          <span className="text-gold">That Sell Properties</span>
+          <span className="text-gold">That Sell &amp; Let Properties Faster</span>
         </h1>
         <p className={`text-white/85 text-lg max-w-xl mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          Professionally measured, RICS-standard floor plans for sales listings, lettings and
-          planning applications across Manchester.
+          A RICS-standard floor plan is a precision, laser-measured architectural scale diagram showing room dimensions, layout flow, window and door orientation, and total Gross Internal Area (GIA) in square metres and square feet. Portal studies show listings with a clear floor plan generate up to 30% more buyer and tenant enquiries. Our surveyors produce four formats within 24 to 48 hours (with dynamic regional pricing managed in Admin).
         </p>
 
         <div className={`flex flex-wrap gap-4 transition-all duration-700 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
@@ -144,7 +144,7 @@ export default function FloorPlansPage() {
     </div>
   </div>
 
-  {/* Feature strip — plain, dominant icon + text, no card background */}
+  {/* Feature strip, plain, dominant icon + text, no card background */}
   <div className="relative z-10 max-w-content mx-auto px-6 pb-14">
     <div
       className={`grid sm:grid-cols-3 gap-8 transition-all duration-700 delay-500 ${
@@ -207,7 +207,7 @@ export default function FloorPlansPage() {
               <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">CHOOSE YOUR FORMAT</p>
               <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Plans Built Around Your Needs</h2>
             </div>
-            <div className="grid sm:grid-cols-3 gap-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {formats.map((f) => (
                 <div key={f.title} className="border border-navy/10 rounded-xl p-7">
                   <h3 className="text-navy font-bold text-lg mb-3">{f.title}</h3>
@@ -280,7 +280,7 @@ export default function FloorPlansPage() {
                           <div className="max-w-content mx-auto px-6 max-w-3xl">
                             <div className="text-center mb-14">
                               <p className="text-gold-dark text-sm font-bold tracking-[0.3em] mb-3">FAQS</p>
-                              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Floor Plan Questions Answered</h2>
+                              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Frequently Asked Questions About Floor Plans</h2>
                             </div>
                             <div className="space-y-3">
                               {faqs.map((item, i) => {
