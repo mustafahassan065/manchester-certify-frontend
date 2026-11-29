@@ -63,10 +63,10 @@ const expect = [
 ];
 
 const stats = [
-  { value: 24, suffix: 'hrs', label: 'Average Report Turnaround', Icon: FileText },
-  { value: 98, suffix: '%', label: 'Appointments On Time', Icon: ClipboardCheck },
-  { value: 1000, suffix: '+', label: 'Bookings Completed', Icon: Users },
-  { value: 4, suffix: '.9★', label: 'Average Client Rating', Icon: Award },
+  { value: 24, suffix: '-48hrs', label: 'Average Turnaround', Icon: FileText },
+  { value: 98, suffix: '%', label: 'On-Time Arrivals', Icon: ClipboardCheck },
+  { value: 900, suffix: '+', label: 'Bookings Completed', Icon: Users },
+  { value: 4, suffix: '.9/5', label: 'Client Rating', Icon: Award },
 ];
 
 const faqs = [

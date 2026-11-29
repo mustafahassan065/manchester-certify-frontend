@@ -75,9 +75,9 @@ const steps = [
 ];
 
 const stats = [
-  { value: 2000, suffix: '+', label: 'Floor Plans Delivered', Icon: FileCheck },
-  { value: 48, suffix: 'hrs', label: 'Average Turnaround', Icon: Clock },
-  { value: 400, suffix: '+', label: 'Estate Agents Served', Icon: Users },
+  { value: 250, suffix: '+', label: 'Floor Plans Delivered', Icon: FileCheck },
+  { value: 24, suffix: '-48hrs', label: 'Avg. Turnaround', Icon: Clock },
+  { value: 80, suffix: '+', label: 'Agents Served', Icon: Users },
   { value: 100, suffix: '%', label: 'RICS Standard', Icon: Ruler },
 ];
 
@@ -98,7 +98,6 @@ export default function FloorPlansPage() {
     <>
       <Navbar />
       <main>
-        {/* HERO */}
         {/* HERO */}
 <section className="relative bg-navy pt-32 pb-0 overflow-hidden min-h-[92vh] flex flex-col">
   <div className="absolute inset-0 z-0">
@@ -238,8 +237,6 @@ export default function FloorPlansPage() {
           </div>
         </section>
 
-       
-
         {/* PROCESS */}
         <section className="bg-white py-24">
           <div className="max-w-content mx-auto px-6">
@@ -277,7 +274,7 @@ export default function FloorPlansPage() {
                     ))}
                   </div>
                 </section>
-        
+
                 {/* FAQ */}
                 <section className="bg-white py-24">
                           <div className="max-w-content mx-auto px-6 max-w-3xl">
@@ -307,7 +304,6 @@ export default function FloorPlansPage() {
                             </div>
                           </div>
                         </section>
-        
 
         {/* CTA BANNER */}
         <section className="bg-navy py-20">

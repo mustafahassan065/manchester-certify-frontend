@@ -75,9 +75,9 @@ const steps = [
 ];
 
 const stats = [
-  { value: 2500, suffix: '+', label: 'EICRs Completed', Icon: FileCheck },
-  { value: 24, suffix: 'hrs', label: 'Average Turnaround', Icon: Clock },
-  { value: 800, suffix: '+', label: 'Landlords Served', Icon: Users },
+  { value: 300, suffix: '+', label: 'EICRs Completed', Icon: FileCheck },
+  { value: 24, suffix: '-48hrs', label: 'Avg. Turnaround', Icon: Clock },
+  { value: 200, suffix: '+', label: 'Landlords Served', Icon: Users },
   { value: 100, suffix: '%', label: 'NICEIC Registered', Icon: ShieldAlert },
 ];
 
@@ -237,8 +237,6 @@ export default function EicrPage() {
           </div>
         </section>
 
-        
-
         {/* PROCESS */}
         <section className="bg-white py-24">
           <div className="max-w-content mx-auto px-6">
@@ -276,7 +274,7 @@ export default function EicrPage() {
                     ))}
                   </div>
                 </section>
-        
+
                 {/* FAQ */}
                 <section className="bg-white py-24">
                           <div className="max-w-content mx-auto px-6 max-w-3xl">
@@ -306,7 +304,6 @@ export default function EicrPage() {
                             </div>
                           </div>
                         </section>
-        
 
         {/* CTA BANNER */}
         <section className="bg-navy py-20">

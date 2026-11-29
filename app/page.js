@@ -12,10 +12,10 @@ import {
 
 /* ---------- Data ---------- */
 const services = [
-  { code: 'EPC', title: 'Energy Performance Certificates', desc: 'Fast, reliable EPC assessments for residential and commercial properties.', Icon: Home },
-  { code: 'EICR', title: 'Electrical Installation Condition Reports', desc: 'Ensuring your electrical systems are safe and compliant with regulations.', Icon: Zap },
-  { code: 'FLOOR PLAN', title: 'Floor Plan Services', desc: 'Accurate, professional floor plans for sales, lettings and planning purposes.', Icon: LayoutGrid },
-  { code: 'AIR TESTING', title: 'Part L Air Leakage Testing', desc: 'Air pressure testing to confirm building air tightness meets Part L compliance standards.', Icon: Wind },
+  { code: 'EPC', title: 'Energy Performance Certificates', desc: 'Legally required before marketing any residential or commercial property for sale or rent in the UK. Our Elmhurst and Stroma DEA/NDEA assessors carry out RdSAP 10 and commercial SBEM surveys and lodge your 10-year certificate on the GOV.UK EPC Register within 24 to 48 hours.', Icon: Home },
+  { code: 'EICR', title: 'Electrical Installation Condition Reports', desc: 'Mandatory every 5 years for private rented homes and HMOs under the Electrical Safety Standards in the Private Rented Sector (England) Regulations 2020. NICEIC-registered electricians test fixed wiring, consumer units, earthing, and RCD protection to BS 7671 (18th Edition) standards.', Icon: Zap },
+  { code: 'FLOOR PLAN', title: 'Floor Plan Services', desc: 'Precision laser-measured 2D marketing plans, 3D furnished renders, Council HMO licensing plans, and HM Land Registry lease plans drawn to RICS Property Measurement (IPMS/GIA) standards within 24 to 48 hours.', Icon: LayoutGrid },
+  { code: 'AIR TESTING', title: 'Part L Air Leakage Testing', desc: 'Calibrated blower door air permeability testing at 50 Pascals (m3/h.m2 at 50Pa) for Building Regulations Approved Document L sign-off, alongside multi-service Landlord Compliance Bundles.', Icon: Wind },
 ];
 
 const whyChooseUs = [
@@ -35,11 +35,11 @@ const stats = [
 ];
 
 const faqs = [
-  { q: 'How quickly can I get an EPC or EICR report?', a: 'In most cases we offer same-day or next-day appointments across Manchester, with reports delivered digitally within 24-48 hours of the assessment.' },
-  { q: 'Are your assessors fully qualified and accredited?', a: 'Yes. Every assessor on our team is fully qualified, insured, and accredited by the relevant governing bodies for the certificates they issue.' },
-  { q: 'Which areas do you cover?', a: 'We proudly serve Manchester and the surrounding Greater Manchester area, including Salford, Stockport, Trafford, Bolton and Oldham.' },
-  { q: 'Do I legally need an EPC or EICR?', a: 'An EPC is a legal requirement when selling or letting a property. An EICR is strongly recommended for landlords and required under most tenancy regulations at least every 5 years.' },
-  { q: 'How do I book an appointment?', a: 'Simply use the "Book an Appointment" button, choose a convenient date and time, and one of our certified assessors will confirm your visit.' },
+  { q: 'How quickly can I get an EPC or EICR certificate?', a: 'Same-day and next-day appointments are available across Manchester, London, Birmingham, Liverpool, Leeds, Sheffield, and major UK cities. On-site inspections take 30 to 45 minutes for an EPC or 1 to 2 hours for an EICR, and your digital PDF report is emailed within 24 to 48 hours.' },
+  { q: 'Are your assessors and electricians properly accredited?', a: 'Yes. Every assessor holds active accreditation and full insurance for their discipline: Energy Assessors are registered with Elmhurst Energy or Stroma, electricians are NICEIC or NAPIT registered to BS 7671 (18th Edition), floor plan surveyors measure to RICS standards, and air tightness engineers follow ATTMA TS L1 and TS L2.' },
+  { q: 'Which UK cities and postcodes do you cover?', a: 'From our Manchester base, we cover all 10 Greater Manchester boroughs as well as Greater London, Birmingham, Liverpool, Leeds, Sheffield, Cardiff, Bristol, Edinburgh, Newcastle, and surrounding UK postcodes.' },
+  { q: 'What certificates do I legally need to rent out a property?', a: 'To let a residential property in England, landlords legally require a valid EPC rated Band E or above under MEES rules, a satisfactory 5-year EICR electrical report, and an annual Gas Safety Certificate (CP12) where gas appliances are fitted.' },
+  { q: 'Can I book an EPC, EICR, and Floor Plan in one visit?', a: 'Yes. Combining your EPC, EICR, and 2D floor plan into a single appointment reduces tenant disruption and saves you up to 15% compared to booking each certificate separately.' },
 ];
 
 export default function HomePage() {
@@ -71,20 +71,20 @@ export default function HomePage() {
                 PROFESSIONAL. RELIABLE. CERTIFIED.
               </p>
               <h1 className={`font-sans text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white leading-[1.1] mb-6 transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-                Property Compliance
+                Accredited Property Compliance
                 <br />
-                <span className="text-gold">Made Simple.</span>
+                <span className="text-gold">&amp; Certification Across the UK</span>
               </h1>
               <p className={`text-white/90 text-lg max-w-xl mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-                Expert certification services you can trust. Keeping your property safe, legal and compliant.
+                Book fixed-price Energy Performance Certificates (EPCs), Electrical Installation Condition Reports (EICRs), RICS-standard floor plans, and Part L air tightness testing with vetted local assessors. Based in Manchester and serving homeowners, private landlords, letting agents, and commercial developers nationwide across Greater London, Manchester, Birmingham, Liverpool, Leeds, Sheffield, Cardiff, Bristol, Edinburgh, and Newcastle. Order online in under two minutes and receive your digital PDF certificate within 24 to 48 hours.
               </p>
 
               <div className={`flex flex-wrap gap-4 transition-all duration-700 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
                 <Link href="/booking" className="inline-flex items-center gap-2 bg-gold text-navy font-bold text-sm tracking-wide px-8 py-4 rounded-md hover:bg-gold-light transition-all duration-300 shadow-lg shadow-black/20 hover:-translate-y-0.5">
-                  BOOK AN APPOINTMENT
+                  Book an Appointment
                 </Link>
                 <Link href="/quote" className="inline-flex items-center gap-2 border-2 border-white/50 text-white font-bold text-sm tracking-wide px-8 py-4 rounded-md hover:border-gold hover:text-gold hover:-translate-y-0.5 transition-all duration-300">
-                  GET A QUOTE
+                  Check Your Local Price
                 </Link>
               </div>
             </div>
@@ -145,14 +145,13 @@ export default function HomePage() {
             <div>
               <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">ABOUT US</p>
               <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy leading-tight mb-5">
-                Your Local Compliance Experts in Manchester
+                Why Landlords, Homeowners &amp; Agents Trust Us
               </h2>
               <p className="text-navy/70 leading-relaxed mb-4">
-                At Manchester Certify, we provide a range of essential property certification services to
-                homeowners, landlords, estate agents and businesses across Greater Manchester.
+                Unlike national call-centre portals that pass your job to the cheapest subcontractor and add steep administration fees, you book directly with qualified local specialists.
               </p>
               <p className="text-navy/70 leading-relaxed mb-8">
-                We pride ourselves on fast turnaround times, competitive pricing and exceptional customer service.
+                Every report is checked twice before issue, we collect keys from your estate or letting agent at no extra cost, and our Admin-backed regional pricing shows your exact fee upfront before you confirm.
               </p>
               <Link href="/about" className="inline-block bg-navy text-white font-bold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-navy-light transition-colors duration-200">
                 LEARN MORE ABOUT US

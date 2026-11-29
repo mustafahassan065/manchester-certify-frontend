@@ -75,10 +75,10 @@ const ratingBands = [
 ];
 
 const stats = [
-  { value: 3000, suffix: '+', label: 'EPCs Issued', Icon: FileCheck },
-  { value: 24, suffix: 'hrs', label: 'Average Turnaround', Icon: Clock },
-  { value: 1000, suffix: '+', label: 'Landlords Served', Icon: Users },
-  { value: 15, suffix: '%', label: 'Avg. Rating Improvement Possible', Icon: TrendingUp },
+  { value: 500, suffix: '+', label: 'EPCs Issued', Icon: FileCheck },
+  { value: 24, suffix: 'hrs', label: 'Avg. Turnaround', Icon: Clock },
+  { value: 250, suffix: '+', label: 'Landlords Served', Icon: Users },
+  { value: 2, suffix: ' Bands', label: 'Avg. Gain Identified', Icon: TrendingUp },
 ];
 
 const faqs = [
@@ -207,8 +207,6 @@ export default function EpcPage() {
             </div>
           </div>
         </section>
-
-        
 
         {/* PROCESS */}
         <section className="bg-white py-24">

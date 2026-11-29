@@ -56,10 +56,10 @@ const values = [
 ];
 
 const stats = [
-  { value: 1000, suffix: '+', label: 'Happy Clients', Icon: Users },
-  { value: 5000, suffix: '+', label: 'Reports Delivered', Icon: FileText },
-  { value: 10, suffix: '+', label: 'Combined Assessor Experience', Icon: Building2 },
-  { value: 100, suffix: '%', label: 'Accredited Assessors', Icon: Award },
+  { value: 250, suffix: '+', label: 'Happy Clients', Icon: Users },
+  { value: 900, suffix: '+', label: 'Reports Completed', Icon: FileText },
+  { value: 5, suffix: '+', label: 'Years Experience', Icon: Building2 },
+  { value: 4.9, suffix: '★', label: 'Customer Rated', Icon: Award },
 ];
 
 const whatWeDo = [
@@ -77,10 +77,10 @@ const approach = [
 ];
 
 const team = [
-  { role: 'Domestic Energy Assessors', desc: 'DEA-accredited specialists producing EPCs across all property types.', Icon: Home },
-  { role: 'NICEIC Electricians', desc: 'Registered electricians carrying out full EICR inspections and testing.', Icon: ShieldCheck },
-  { role: 'RICS-Standard Surveyors', desc: 'Trained to measure and produce floor plans to industry specification.', Icon: Target },
-  { role: 'Client Support Team', desc: 'On hand by phone and email to help with bookings, questions and reports.', Icon: Headset },
+  { role: 'Domestic & Commercial Energy Assessors (DEA / NDEA)', desc: 'Elmhurst and Stroma accredited assessors lodging official EPCs on the GOV.UK register.', Icon: Home },
+  { role: 'NICEIC Registered Electricians', desc: 'BS 7671 (18th Edition) and City & Guilds 2391 qualified inspectors carrying out dead and live circuit testing.', Icon: ShieldCheck },
+  { role: 'RICS-Standard Property Surveyors', desc: 'Trained surveyors using Leica laser distometers to draw 2D, 3D, HMO, and Land Registry lease plans.', Icon: Target },
+  { role: 'ATTMA Air Tightness Engineers', desc: 'Calibrated blower door specialists testing new builds and commercial envelopes to Approved Document L standards.', Icon: Headset },
 ];
 
 const areas = [
@@ -89,12 +89,11 @@ const areas = [
 ];
 
 const faqs = [
-  { q: 'Are your assessors actually accredited?', a: 'Yes — every assessor holds the relevant accreditation for their service: DEA for EPCs, NICEIC for electrical work, and RICS-standard training for floor plans.' },
-  { q: 'Do you only work with individual homeowners?', a: 'No. We work with homeowners, landlords, letting agents, estate agents and commercial property managers across Greater Manchester.' },
-  { q: 'What areas do you cover?', a: 'Manchester, Salford, Stockport, Trafford, Bolton, Oldham, Rochdale, Tameside and the surrounding Greater Manchester area.' },
-  { q: 'Can I speak to someone before booking?', a: 'Of course — call, email or use our contact form and a member of the team will talk you through exactly what you need.' },
-  { q: 'Do you offer any guarantees on your reports?', a: 'Every report is quality-checked before delivery. If anything is unclear or incorrect, we\'ll correct it at no extra cost.' },
-  { q: 'How do you keep pricing fair?', a: 'We publish fixed, upfront pricing per service with no hidden add-ons, and offer bundle discounts for combined bookings.' },
+  { q: 'Are your assessors and electricians genuinely accredited?', a: 'Yes. Every specialist holds active accreditation with Elmhurst, Stroma, NICEIC, NAPIT, RICS, or ATTMA, and their registration number is printed on every certificate we issue.' },
+  { q: 'Do you work with letting agents and portfolio landlords as well as homeowners?', a: 'Yes. Alongside individual home sellers, we support buy-to-let landlords, HMO licence holders, estate agents, conveyancing solicitors, and construction contractors across the UK.' },
+  { q: 'Do you cover areas outside Manchester?', a: 'Yes. While our coordination hub is in Manchester, our assessor network covers Greater London, Birmingham, Liverpool, Leeds, Sheffield, Cardiff, Bristol, Edinburgh, Newcastle, and surrounding towns nationwide.' },
+  { q: 'What happens if I find boiler or insulation paperwork after my EPC visit?', a: 'Every report undergoes a two-stage internal check. If you supply verifiable documentary evidence within 14 days of issue, we update and re-lodge your certificate free of charge.' },
+  { q: 'How do you keep your regional pricing competitive?', a: 'By scheduling appointments directly with local assessors clustered in each city, we eliminate middleman agency markups and pass the savings directly to you.' },
 ];
 
 export default function AboutPage() {
@@ -122,12 +121,10 @@ export default function AboutPage() {
               ABOUT MANCHESTER CERTIFY
             </p>
             <h1 className={`font-sans text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white mb-6 leading-tight transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              Your Local Compliance<br /><span className="text-gold">Experts in Manchester</span>
+              Accredited Property Compliance<br /><span className="text-gold">Specialists You Can Rely On</span>
             </h1>
             <p className={`text-white/85 text-lg max-w-2xl mx-auto mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              We help homeowners, landlords and estate agents across Greater Manchester stay safe,
-              legal and compliant — with fast turnarounds, fair pricing and honest, accredited
-              reporting on every single job.
+              We help homeowners, private landlords, HMO operators, letting agents, and commercial property managers across Manchester and the wider UK stay safe, legal, and compliant with 24 to 48 hour turnarounds, clear regional pricing, and double-checked reporting on every job.
             </p>
             <div className={`flex flex-wrap justify-center gap-4 mb-14 transition-all duration-700 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
               <Link href="/booking" className="inline-flex items-center gap-2 bg-gold text-navy font-bold text-sm tracking-wide px-8 py-4 rounded-md hover:bg-gold-light transition-colors duration-300">
@@ -154,23 +151,13 @@ export default function AboutPage() {
             <div>
               <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">OUR STORY</p>
               <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy leading-tight mb-5">
-                Built by Assessors Who Actually Care About Compliance
+                Built by Assessors Who Care About Accuracy, Not Box-Ticking
               </h2>
               <p className="text-navy/70 leading-relaxed mb-4">
-                Manchester Certify exists because too many property owners were getting rushed,
-                inaccurate certificates from assessors who treated compliance as a box-ticking
-                exercise. We set out to do it differently — properly qualified people, properly
-                checked reports, and a process that respects your time.
+                Manchester Certify started because too many property owners were receiving rushed, inaccurate certificates from national panels that treated compliance as a 10-minute box-ticking exercise.
               </p>
               <p className="text-navy/70 leading-relaxed mb-4">
-                We're a team of fully qualified, DEA-accredited and NICEIC-registered professionals
-                covering EPC, EICR, floor plans and full property compliance across Manchester,
-                Salford, Stockport, Trafford, Bolton and Oldham.
-              </p>
-              <p className="text-navy/70 leading-relaxed mb-8">
-                Every report we issue is checked twice, delivered on time, and written so you can
-                actually understand what it means for your property — not just a certificate you
-                file away and forget about.
+                When an assessor guesses loft insulation depth or overlooks heating controls, a rental property can unfairly drop below the legal MEES Band E threshold or leave serious electrical faults unrecorded. We built a better alternative: vetted local specialists, calibrated test equipment, two-stage quality checks, and straightforward booking across every major UK city.
               </p>
               <Link href="/contact" className="inline-flex items-center gap-2 bg-navy text-white font-bold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-navy-light transition-colors duration-200">
                 GET IN TOUCH <ArrowRight size={16} />
@@ -295,7 +282,7 @@ export default function AboutPage() {
           <div className="max-w-content mx-auto px-6 max-w-3xl">
             <div className="text-center mb-14">
               <p className="text-gold-dark text-sm font-bold tracking-[0.3em] mb-3">FAQS</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Common Questions About Us</h2>
+              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Common Questions About Manchester Certify</h2>
             </div>
             <div className="space-y-3">
               {faqs.map((item, i) => {

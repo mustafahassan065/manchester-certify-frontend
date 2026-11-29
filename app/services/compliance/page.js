@@ -76,9 +76,9 @@ const diagnostics = [
 ];
 
 const stats = [
-  { value: 40, suffix: '%', label: 'Potential Heat Loss Prevented', Icon: ShieldCheck },
-  { value: 2, suffix: 'hrs', label: 'Typical Test Duration', Icon: Clock },
-  { value: 50, suffix: 'Pa', label: 'Standard Test Pressure', Icon: Gauge },
+  { value: 30, suffix: '%', label: 'Heat Loss Identified', Icon: ShieldCheck },
+  { value: 1, suffix: '-2hrs', label: 'Test Duration', Icon: Clock },
+  { value: 50, suffix: ' Pa', label: 'Test Pressure', Icon: Gauge },
   { value: 24, suffix: 'hrs', label: 'Report Turnaround', Icon: FileCheck },
 ];
 
