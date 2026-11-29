@@ -59,7 +59,7 @@ const included = [
 const whoNeeds = [
   { title: 'Essential Elements of an EPC', desc: 'Every certificate lodged on the GOV.UK EPC Register includes your current and potential SAP rating (1 to 100 points), 3-year estimated energy costs, element-by-element fabric grades, CO2 emissions, costed upgrade recommendations, and your unique 20-digit Report Reference Number (RRN).', Icon: Scale },
   { title: 'Legal Penalties for Non-Compliance', desc: 'Marketing a home without a valid EPC carries a £200 Trading Standards penalty, while letting a residential property rated Band F or G in breach of MEES regulations carries council fines of up to £5,000 per property (and up to £150,000 for commercial buildings).', Icon: Home },
-  { title: 'How Much Does an EPC Cost by UK Location?', desc: 'EPC prices depend on your city, whether the building is domestic or commercial, and the number of bedrooms or square metres. Our online booking calculator pulls live pricing directly from Admin for Greater London (Studio £34 | Up to 2 Beds £64 | Up to 4 Beds £69), Manchester (£36 / £59 / £67), Birmingham (£36 / £59 / £67), Liverpool (£36 / £59 / £65), Leeds (£36 / £49 / £59), Sheffield (£36 / £49 / £59), Cardiff (£55 / £67 / £75), Bristol (£59 / £64 / £69), Edinburgh (£67 / £75 / £84), and Newcastle (£36 / £67 / £69).', Icon: FileCheck },
+  { title: 'How Much Does an EPC Cost by UK Location?', desc: 'EPC prices depend on your city, whether the building is domestic or commercial, and the number of bedrooms or square metres.', Icon: FileCheck },
 ];
 
 const steps = [
@@ -69,13 +69,13 @@ const steps = [
 ];
 
 const ratingBands = [
-  { band: 'Band A', desc: 'SAP Points 92 - 100. Exceptional efficiency; modern low-carbon homes with heat pumps and solar PV.' },
-  { band: 'Band B', desc: 'SAP Points 81 - 91. High efficiency; standard for new-build houses and apartments built under recent Part L rules.' },
-  { band: 'Band C', desc: 'SAP Points 69 - 80. Good efficiency; the UK Government\'s planned minimum standard for private rentals from 1 October 2030.' },
-  { band: 'Band D', desc: 'SAP Points 55 - 68. UK national average for upgraded Victorian, Edwardian, and post-war properties.' },
-  { band: 'Band E', desc: 'SAP Points 39 - 54. Minimum Legal Rental Threshold under current MEES rules in England and Wales.' },
-  { band: 'Band F', desc: 'SAP Points 21 - 38. Sub-Standard for Letting: cannot be rented unless upgraded or covered by a registered MEES exemption.' },
-  { band: 'Band G', desc: 'SAP Points 1 - 20. Lowest efficiency (Illegal to Let); requires immediate insulation or heating upgrades before letting.' },
+  { band: 'B and A', desc: 'SAP Points 92 - 100. Exceptional efficiency; modern low-carbon homes with heat pumps and solar PV.' },
+  { band: 'B and B', desc: 'SAP Points 81 - 91. High efficiency; standard for new-build houses and apartments built under recent Part L rules.' },
+  { band: 'B and C', desc: 'SAP Points 69 - 80. Good efficiency; the UK Government\'s planned minimum standard for private rentals from 1 October 2030.' },
+  { band: 'B and D', desc: 'SAP Points 55 - 68. UK national average for upgraded Victorian, Edwardian, and post-war properties.' },
+  { band: 'B and E', desc: 'SAP Points 39 - 54. Minimum Legal Rental Threshold under current MEES rules in England and Wales.' },
+  { band: 'B and F', desc: 'SAP Points 21 - 38. Sub-Standard for Letting: cannot be rented unless upgraded or covered by a registered MEES exemption.' },
+  { band: 'B and G', desc: 'SAP Points 1 - 20. Lowest efficiency (Illegal to Let); requires immediate insulation or heating upgrades before letting.' },
 ];
 
 const stats = [

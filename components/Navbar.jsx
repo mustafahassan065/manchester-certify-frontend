@@ -17,7 +17,8 @@ const navLinks = [
     ],
   },
   { label: 'How It Works', href: '/how-it-works' },
-  { label: 'FAQs', href: '/faqs' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact Us', href: '/contact' },
 ];
 
@@ -55,7 +56,7 @@ export default function Navbar() {
 </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden lg:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navLinks.map((link) => (
             <li
               key={link.label}
