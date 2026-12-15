@@ -19,7 +19,7 @@ const navLinks = [
   { label: 'How It Works', href: '/how-it-works' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contact Us', href: '/contact' },
+  { label: 'Contact Us', href: '/#contact' },
 ];
 
 export default function Navbar() {
