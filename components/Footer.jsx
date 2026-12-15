@@ -38,7 +38,7 @@ const legal = [
   { label: 'Sitemap', href: '/sitemap.xml' },
 ];
 
-const accreditations = ['Elmhurst Energy', 'Stroma', 'NICEIC', 'NAPIT', 'RICS Standards', 'ATTMA'];
+
 
 const socials = [
   { label: 'Facebook', short: 'F', href: '#' },
@@ -165,20 +165,7 @@ export default function Footer() {
       </div>
 
       {/* ---------- Accreditation strip ---------- */}
-      <div className="border-t border-white/10">
-        <div className="max-w-content mx-auto px-6 py-7 flex flex-col lg:flex-row items-center justify-between gap-5">
-          <p className="flex items-center gap-2 text-white/60 text-xs font-bold tracking-[0.15em]">
-            <ShieldCheck size={16} className="text-gold" /> ACCREDITED &amp; INSURED SPECIALISTS
-          </p>
-          <div className="flex flex-wrap justify-center gap-2.5">
-            {accreditations.map((a) => (
-              <span key={a} className="text-white/60 text-[11px] font-semibold tracking-wide border border-white/15 rounded-full px-3.5 py-1.5">
-                {a}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+      
 
       {/* ---------- Bottom bar ---------- */}
       <div className="border-t border-white/10 bg-navy-dark">
