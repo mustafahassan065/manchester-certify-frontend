@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import {
-  PageHero, SectionHead, CardGrid, CheckList, Steps, QuotePanel,
+  PageHero, SectionHead, CardGrid, CheckList, Steps, QuotePanel, EpcRatingChart,
   StatsBand, FaqSection, CTABanner,
 } from '@/components/PageParts';
 import {
@@ -18,16 +18,6 @@ const whoNeeds = [
   { title: 'Letting a Property', desc: 'Required before you advertise or let to new tenants. Rental homes in England and Wales must currently reach at least Band E unless a valid exemption is registered.', Icon: FileCheck },
   { title: 'New Builds & Conversions', desc: 'A new dwelling needs an EPC on completion, lodged by an accredited assessor using the SAP data produced at design and as-built stage.', Icon: Building2 },
   { title: 'Commercial Premises', desc: 'Shops, offices, warehouses and mixed-use buildings need a non-domestic EPC (SBEM) when built, sold or let. Larger or complex buildings need a more detailed survey.', Icon: Scale },
-];
-
-const ratingBands = [
-  { code: 'A', title: 'SAP 92 to 100', desc: 'Exceptional efficiency. Typically modern low-carbon homes with heat pumps, solar PV and excellent insulation.' },
-  { code: 'B', title: 'SAP 81 to 91', desc: 'High efficiency. Standard for new-build houses and flats built under recent Part L rules.' },
-  { code: 'C', title: 'SAP 69 to 80', desc: 'Good efficiency. The level the UK Government has proposed as the future minimum for private rentals (planned for 2030).' },
-  { code: 'D', title: 'SAP 55 to 68', desc: 'The England and Wales average. Common in upgraded Victorian, Edwardian and post-war homes.' },
-  { code: 'E', title: 'SAP 39 to 54', desc: 'Minimum legal rental threshold under current MEES rules in England and Wales.' },
-  { code: 'F', title: 'SAP 21 to 38', desc: 'Below the letting standard. Cannot be let unless upgraded or covered by a registered exemption.' },
-  { code: 'G', title: 'SAP 1 to 20', desc: 'Lowest efficiency. Needs immediate insulation or heating upgrades before the property can be let.' },
 ];
 
 const essentials = [
@@ -177,20 +167,15 @@ export default function EpcPage() {
           </div>
         </section>
 
-        {/* RATING BANDS */}
-        <section className="bg-white py-20 border-t border-navy/5">
+        {/* RATING BANDS (interactive graph) */}
+        <section className="bg-navy/[0.03] py-24 border-t border-navy/5">
           <div className="max-w-content mx-auto px-6">
             <SectionHead
               eyebrow="EFFICIENCY STANDARD & UK LETTING STATUS"
               title="EPC Rating Bands (A to G) & MEES Rules"
-              intro="Your band is calculated from the SAP score. Here is what each band means for sales and lettings in England and Wales."
+              intro="Hover or tap any band on the graph to see what it means for running costs and for letting a property in England and Wales."
             />
-            <CardGrid
-              items={ratingBands.map((r) => ({ code: r.code, title: r.title, desc: r.desc }))}
-              cols={4}
-              big
-              center
-            />
+            <EpcRatingChart />
           </div>
         </section>
 

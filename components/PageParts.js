@@ -344,7 +344,7 @@ export function StatsBand({ stats, dark = true }) {
 export function FaqSection({ eyebrow = 'FAQS', title, faqs }) {
   const [openFaq, setOpenFaq] = useState(0);
   return (
-    <section className="bg-white py-24">
+    <section id="faqs" className="bg-white py-24 scroll-mt-24">
       <div className="max-w-content mx-auto px-6 max-w-3xl">
         <div className="text-center mb-14">
           <p className="text-gold-dark text-sm font-bold tracking-[0.3em] mb-3">{eyebrow}</p>
@@ -394,5 +394,193 @@ export function CTABanner({ title, text, primary, secondary }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/* =====================================================================
+   EPC rating chart: interactive A-G bar graph with an explanation panel.
+   Hover or tap a band to see what it means.
+   ===================================================================== */
+const EPC_BANDS = [
+  {
+    code: 'A', range: '92 - 100', color: '#008054', width: 38, tag: 'Most efficient',
+    summary: 'Exceptional efficiency with the lowest running costs.',
+    points: [
+      'Typical homes: modern low-carbon builds with heat pumps, solar PV and excellent insulation.',
+      'Running costs are a fraction of the national average.',
+      'Lettings: exceeds every current and proposed minimum standard.',
+    ],
+  },
+  {
+    code: 'B', range: '81 - 91', color: '#19b459', width: 48,
+    summary: 'High efficiency, standard for recent new builds.',
+    points: [
+      'Typical homes: new-build houses and flats built under recent Part L rules.',
+      'Low heating bills thanks to good insulation and efficient heating.',
+      'Lettings: exceeds today\'s minimum and the proposed 2030 target.',
+    ],
+  },
+  {
+    code: 'C', range: '69 - 80', color: '#8dce46', width: 58,
+    summary: 'Good efficiency. The proposed future minimum for rentals.',
+    points: [
+      'Typical homes: well-insulated newer homes and upgraded older properties.',
+      'The UK Government has proposed Band C as the rental minimum from 1 October 2030.',
+      'Lettings: legal today and ready for the planned change.',
+    ],
+  },
+  {
+    code: 'D', range: '55 - 68', color: '#ffd500', width: 68, marker: 'England & Wales average',
+    summary: 'The national average. Most homes sit here.',
+    points: [
+      'Typical homes: upgraded Victorian, Edwardian and post-war properties.',
+      'Moderate running costs, with clear room for improvement.',
+      'Lettings: legal today, but would need upgrades to meet a Band C minimum.',
+    ],
+  },
+  {
+    code: 'E', range: '39 - 54', color: '#fcaa65', width: 78, marker: 'Minimum to let today',
+    summary: 'The minimum legal standard for private rentals right now.',
+    points: [
+      'Typical homes: older properties with limited insulation or dated heating.',
+      'Under MEES rules a rental must be at least Band E (England and Wales).',
+      'Lettings: legal, but at risk if the minimum is raised.',
+    ],
+  },
+  {
+    code: 'F', range: '21 - 38', color: '#ef8023', width: 89,
+    summary: 'Below the letting standard. Upgrades or an exemption are needed.',
+    points: [
+      'Typical homes: solid-wall homes with poor insulation and old heating.',
+      'High running costs for tenants.',
+      'Lettings: cannot be let unless improved or covered by a registered exemption (penalties up to £5,000).',
+    ],
+  },
+  {
+    code: 'G', range: '1 - 20', color: '#e9153b', width: 100, tag: 'Least efficient',
+    summary: 'Lowest efficiency and the highest running costs.',
+    points: [
+      'Typical homes: uninsulated properties with inefficient or electric-only heating.',
+      'Needs immediate insulation or heating upgrades.',
+      'Lettings: illegal to let without upgrading or a valid exemption.',
+    ],
+  },
+];
+
+export function EpcRatingChart() {
+  const [active, setActive] = useState(3); // start on D (national average)
+  const band = EPC_BANDS[active];
+
+  return (
+    <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-start">
+      {/* ---- Chart ---- */}
+      <div className="bg-white border border-navy/10 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div className="flex items-center justify-between mb-5">
+          <p className="text-navy font-bold text-sm tracking-wide">ENERGY EFFICIENCY RATING</p>
+          <p className="text-navy/50 text-xs">SAP score (1 to 100)</p>
+        </div>
+        <p className="text-navy/50 text-xs font-semibold mb-3">Very efficient, lower running costs</p>
+
+        <div className="space-y-2">
+          {EPC_BANDS.map((b, i) => {
+            const isActive = i === active;
+            return (
+              <div key={b.code} className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  aria-pressed={isActive}
+                  aria-label={`Band ${b.code}, SAP ${b.range}`}
+                  className="relative h-11 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  style={{
+                    width: `${b.width}%`,
+                    backgroundColor: b.color,
+                    clipPath: 'polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%)',
+                    opacity: isActive ? 1 : 0.55,
+                    transform: isActive ? 'scaleY(1.08)' : 'scaleY(1)',
+                  }}
+                >
+                  <span className="absolute inset-y-0 left-4 flex items-center text-white font-extrabold text-lg drop-shadow">
+                    {b.code}
+                  </span>
+                  <span className="absolute inset-y-0 right-6 flex items-center text-white text-xs font-bold drop-shadow">
+                    {b.range}
+                  </span>
+                </button>
+                {b.marker && (
+                  <span className="hidden sm:inline-flex items-center gap-1.5 text-navy text-[11px] font-bold bg-gold/15 border border-gold/40 rounded-full px-3 py-1 whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold-dark" />
+                    {b.marker}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="text-navy/50 text-xs font-semibold mt-3">Not efficient, higher running costs</p>
+
+        <div className="mt-6 pt-5 border-t border-navy/10 grid sm:grid-cols-3 gap-4 text-xs">
+          <div className="flex items-start gap-2">
+            <span className="w-2.5 h-2.5 rounded-full mt-0.5 shrink-0" style={{ backgroundColor: '#8dce46' }} />
+            <span className="text-navy/65"><b className="text-navy">Band C</b> proposed rental minimum from 2030</span>
+          </div>
+          <div className="flex items-start gap-2">
+            <span className="w-2.5 h-2.5 rounded-full mt-0.5 shrink-0" style={{ backgroundColor: '#fcaa65' }} />
+            <span className="text-navy/65"><b className="text-navy">Band E</b> legal minimum to let today</span>
+          </div>
+          <div className="flex items-start gap-2">
+            <span className="w-2.5 h-2.5 rounded-full mt-0.5 shrink-0" style={{ backgroundColor: '#e9153b' }} />
+            <span className="text-navy/65"><b className="text-navy">Bands F and G</b> cannot be let without an exemption</span>
+          </div>
+        </div>
+      </div>
+
+      {/* ---- Explanation panel ---- */}
+      <div className="bg-navy-dark rounded-2xl p-8 lg:sticky lg:top-28">
+        <div className="flex items-center gap-4 mb-5">
+          <div
+            className="w-16 h-16 rounded-xl flex items-center justify-center text-white text-3xl font-extrabold shrink-0"
+            style={{ backgroundColor: band.color }}
+          >
+            {band.code}
+          </div>
+          <div>
+            <p className="text-gold text-xs font-bold tracking-widest">SAP SCORE {band.range}</p>
+            <p className="text-white font-bold text-lg leading-snug">
+              {band.tag || band.marker || `Band ${band.code}`}
+            </p>
+          </div>
+        </div>
+
+        <p className="text-white/80 leading-relaxed mb-5">{band.summary}</p>
+
+        <ul className="space-y-3">
+          {band.points.map((p) => (
+            <li key={p} className="flex items-start gap-3">
+              <CheckCircle2 size={18} className="text-gold shrink-0 mt-0.5" />
+              <span className="text-white/65 text-sm leading-relaxed">{p}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex gap-2 mt-7">
+          {EPC_BANDS.map((b, i) => (
+            <button
+              key={b.code}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-label={`Show band ${b.code}`}
+              className={`flex-1 h-9 rounded text-xs font-extrabold text-white transition-all duration-200 ${i === active ? 'ring-2 ring-gold' : 'opacity-60 hover:opacity-100'}`}
+              style={{ backgroundColor: b.color }}
+            >
+              {b.code}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
