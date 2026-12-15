@@ -1,295 +1,254 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import {
-  ShieldCheck, Clock, PoundSterling, Headset, Home, Zap, LayoutGrid,
-  Wind, Users, FileText, Building2, Star, ArrowRight, Plus,
-  Phone, Mail, MapPin,
+  PageHero, SectionHead, CardGrid, CheckList, Steps, DataTable,
+  StatsBand, FaqSection, CTABanner,
+} from '@/components/PageParts';
+import {
+  Home, Zap, LayoutGrid, Wind, ArrowRight, Users, FileText, Building2, Star,
+  ShieldCheck, PoundSterling, Clock, Headset, KeyRound, Gavel,
 } from 'lucide-react';
 
 /* ---------- Data ---------- */
 const services = [
-  { code: 'EPC', title: 'Energy Performance Certificates', desc: 'Legally required before marketing any residential or commercial property for sale or rent in the UK. Our Elmhurst and Stroma DEA/NDEA assessors carry out RdSAP 10 and commercial SBEM surveys and lodge your 10-year certificate on the GOV.UK EPC Register within 24 to 48 hours.', Icon: Home },
-  { code: 'EICR', title: 'Electrical Installation Condition Reports', desc: 'Mandatory every 5 years for private rented homes and HMOs under the Electrical Safety Standards in the Private Rented Sector (England) Regulations 2020. NICEIC-registered electricians test fixed wiring, consumer units, earthing, and RCD protection to BS 7671 (18th Edition) standards.', Icon: Zap },
-  { code: 'FLOOR PLAN', title: 'Floor Plan Services', desc: 'Precision laser-measured 2D marketing plans, 3D furnished renders, Council HMO licensing plans, and HM Land Registry lease plans drawn to RICS Property Measurement (IPMS/GIA) standards within 24 to 48 hours.', Icon: LayoutGrid },
-  { code: 'AIR TESTING', title: 'Part L Air Leakage Testing', desc: 'Calibrated blower door air permeability testing at 50 Pascals (m3/h.m2 at 50Pa) for Building Regulations Approved Document L sign-off, alongside multi-service Landlord Compliance Bundles.', Icon: Wind },
+  {
+    slug: 'epc', code: 'EPC', title: 'Energy Performance Certificates', Icon: Home,
+    desc: 'Mandatory before marketing any home or commercial unit for sale or rent. Rentals must currently meet MEES Band E or above. Domestic RdSAP and non-domestic SBEM surveys by Elmhurst and Stroma accredited assessors.',
+    facts: ['Validity: 10 years on the GOV.UK register', 'Delivery: 24 to 48 hours', 'Needed for: sales, lettings, new builds'],
+  },
+  {
+    slug: 'eicr', code: 'EICR', title: 'EICR Electrical Reports', Icon: Zap,
+    desc: 'Mandatory every 5 years for private rentals and HMOs under the 2020 PRS regulations, and recommended every 10 years for owner-occupied homes. Full circuit testing to BS 7671 (18th Edition) by NICEIC and NAPIT registered electricians.',
+    facts: ['Validity: 5 years (rental) / 10 years (home)', 'Delivery: 24 to 48 hours', 'Needed for: landlords, HMOs, commercial'],
+  },
+  {
+    slug: 'floor-plans', code: 'FLOOR PLANS', title: 'RICS Floor Plans', Icon: LayoutGrid,
+    desc: 'Laser-measured 2D marketing plans, 3D furnished renders, council HMO licensing plans and HM Land Registry lease plans drawn to RICS Property Measurement (IPMS / GIA) standards.',
+    facts: ['Validity: permanent (until altered)', 'Delivery: 24 to 48 hours', 'Needed for: listings, HMO licences, leases'],
+  },
+  {
+    slug: 'compliance', code: 'AIR TESTING', title: 'Part L Air Testing & Bundles', Icon: Wind,
+    desc: 'Calibrated blower door testing at 50 Pascals for Building Regulations Approved Document L sign-off on new builds, plus multi-service landlord bundles that save up to 15%.',
+    facts: ['Validity: Building Control completion', 'Delivery: within 24 hours', 'Needed for: new builds, extensions'],
+  },
 ];
 
-const whyChooseUs = [
-  { title: 'Fully Qualified', desc: 'Certified professionals you can rely on.', Icon: ShieldCheck },
-  { title: 'Fast Turnaround', desc: 'Quick appointments and same-day reports where possible.', Icon: Clock },
-  { title: 'Competitive Pricing', desc: 'High quality service at affordable rates.', Icon: PoundSterling },
-  { title: 'Local & Reliable', desc: 'Proudly serving Manchester and surrounding areas.', Icon: MapPin },
-  { title: 'Excellent Support', desc: 'Friendly, helpful and responsive team.', Icon: Headset },
-  { title: 'Accurate Reports', desc: 'Detailed, compliant and easy to understand reports.', Icon: FileText },
+const compare = [
+  ['Selling a home', 'EPC', 'Floor plan (strongly recommended)', 'Before marketing starts'],
+  ['Letting a flat or house', 'EPC (Band E or above), EICR', 'Floor plan, gas safety (CP12)', 'Before advertising and before tenancy starts'],
+  ['Running an HMO', 'EICR, EPC, HMO floor plan', 'Fire risk checks, gas safety', 'Before licence application'],
+  ['New build handover', 'Part L air test, EPC', 'Floor plan for sales', 'Before Building Control sign-off'],
+  ['Commercial lease', 'Non-domestic EPC (SBEM), EICR', 'NIA / GIA floor plan, lease plan', 'Before marketing and lease signing'],
+  ['Renovation or extension', 'EPC (after works), air test where required', 'As-built floor plan, EICR', 'On completion'],
+];
+
+const bundles = [
+  { title: 'Landlord Compliance Bundle', desc: 'EPC, EICR and 2D floor plan for existing rental homes in a single coordinated visit.', Icon: Home, bullets: ['Up to 15% off individual rates', 'One appointment, less tenant disruption'] },
+  { title: 'Sale Pack', desc: 'EPC plus a laser-measured floor plan so your listing goes live with everything agents and buyers expect.', Icon: LayoutGrid, bullets: ['Floor area matches your EPC', 'Ready before photography day'] },
+  { title: 'HMO Pack', desc: 'EICR, EPC and council-ready HMO floor plan for licence applications and renewals.', Icon: Building2, bullets: ['Room sizes and fire doors plotted', 'Meets council licensing evidence'] },
+  { title: 'New Build Pack', desc: 'Part L air test and EPC for the same plots so handover is not held up.', Icon: Wind, bullets: ['Same-visit re-test if needed', 'Supports SAP and SBEM sign-off'] },
+];
+
+const steps = [
+  { title: 'Tell Us What You Need', desc: 'Pick your service or bundle and enter your property details and postcode.' },
+  { title: 'See Your Fixed Price', desc: 'Your regional fixed fee is shown upfront. Nothing hidden, nothing added later.' },
+  { title: 'Book Your Slot', desc: 'Choose a time that suits you. Same-day and next-day slots are often available.' },
+  { title: 'Receive Your Reports', desc: 'Digital PDFs are delivered within 24 to 48 hours, with support if you have questions.' },
+];
+
+const guarantee = [
+  { title: 'Fixed Transparent Pricing', desc: 'The price you see is the price you pay, with no admin or booking fees.', Icon: PoundSterling },
+  { title: 'Fully Accredited Assessors', desc: 'Elmhurst, Stroma, NICEIC, NAPIT, RICS and ATTMA registered specialists with full insurance.', Icon: ShieldCheck },
+  { title: 'Double-Checked Reports', desc: 'Every report passes a second internal check before it is issued.', Icon: FileText },
+  { title: 'Free Re-lodge', desc: 'Supply verifiable evidence within 14 days of issue and we update your certificate free of charge.', Icon: Gavel },
+  { title: 'Keys Collected Free', desc: 'We collect keys from your estate or letting agent at no extra cost.', Icon: KeyRound },
+  { title: 'A Real Person to Call', desc: 'Friendly, responsive support before, during and after your appointment.', Icon: Headset },
+];
+
+const who = [
+  { title: 'Homeowners', desc: 'Selling, remortgaging or renovating? We handle EPCs and floor plans without the call-centre runaround.', Icon: Home },
+  { title: 'Private Landlords', desc: 'Keep every rental legal with EPC, EICR and bundled compliance.', Icon: Building2 },
+  { title: 'Letting & Estate Agents', desc: 'Branded floor plans and fast certificates across your whole portfolio.', Icon: Users },
+  { title: 'Developers & Contractors', desc: 'Part L air tests and EPCs coordinated with your build programme.', Icon: Wind },
 ];
 
 const stats = [
   { value: 250, suffix: '+', label: 'Happy Clients', Icon: Users },
   { value: 900, suffix: '+', label: 'Reports Completed', Icon: FileText },
   { value: 5, suffix: '+', label: 'Years Experience', Icon: Building2 },
-  { value: 4.9, suffix: '★', label: 'Customer Rated', Icon: Star },
+  { value: 4.9, suffix: '/5', label: 'Customer Rated', Icon: Star },
 ];
 
 const faqs = [
-  { q: 'How quickly can I get an EPC or EICR certificate?', a: 'Same-day and next-day appointments are available across Manchester, London, Birmingham, Liverpool, Leeds, Sheffield, and major UK cities. On-site inspections take 30 to 45 minutes for an EPC or 1 to 2 hours for an EICR, and your digital PDF report is emailed within 24 to 48 hours.' },
-  { q: 'Are your assessors and electricians properly accredited?', a: 'Yes. Every assessor holds active accreditation and full insurance for their discipline: Energy Assessors are registered with Elmhurst Energy or Stroma, electricians are NICEIC or NAPIT registered to BS 7671 (18th Edition), floor plan surveyors measure to RICS standards, and air tightness engineers follow ATTMA TS L1 and TS L2.' },
-  { q: 'Which UK cities and postcodes do you cover?', a: 'From our Manchester base, we cover all 10 Greater Manchester boroughs as well as Greater London, Birmingham, Liverpool, Leeds, Sheffield, Cardiff, Bristol, Edinburgh, Newcastle, and surrounding UK postcodes.' },
-  { q: 'What certificates do I legally need to rent out a property?', a: 'To let a residential property in England, landlords legally require a valid EPC rated Band E or above under MEES rules, a satisfactory 5-year EICR electrical report, and an annual Gas Safety Certificate (CP12) where gas appliances are fitted.' },
-  { q: 'Can I book an EPC, EICR, and Floor Plan in one visit?', a: 'Yes. Combining your EPC, EICR, and 2D floor plan into a single appointment reduces tenant disruption and saves you up to 15% compared to booking each certificate separately.' },
+  { q: 'Which compliance certificates do I need when selling a house?', a: 'You legally need a valid EPC before marketing your home for sale. Most estate agents also recommend a 2D RICS floor plan, which can increase buyer enquiries. If you have recently had work done, solicitors may also ask for electrical or building certificates.' },
+  { q: 'Which certificates are legally required for UK landlords?', a: 'Landlords in England must hold an EPC rated Band E or above, a satisfactory EICR at least every 5 years, and an annual Gas Safety Certificate (CP12) if gas is connected. Smoke and carbon monoxide alarms must also be tested at the start of each tenancy.' },
+  { q: 'Can I bundle multiple certificates into a single visit?', a: 'Yes. Combining an EPC, EICR and floor plan reduces tenant disruption and saves up to 15% compared with booking separately.' },
+  { q: 'Do you inspect commercial and mixed-use buildings?', a: 'Yes. We provide non-domestic SBEM EPCs, 3-phase commercial EICRs, commercial NIA/GIA floor plans, and Part L2A air testing nationwide.' },
+  { q: 'How are your regional prices calculated?', a: 'Prices are set by city, property type, and bedroom count or floor area (m2), so you always see your exact fixed fee before you book.' },
+  { q: 'How quickly can I get my certificates?', a: 'Same-day and next-day appointments are available in many areas. Reports are emailed as digital PDFs within 24 to 48 hours of the visit, and EPCs are lodged on the GOV.UK register.' },
+  { q: 'Which areas do you cover?', a: 'We are based in Manchester and cover all 10 Greater Manchester boroughs, plus Greater London, Birmingham, Liverpool, Leeds, Sheffield, Cardiff, Bristol, Edinburgh and Newcastle.' },
+  { q: 'Are your assessors genuinely accredited?', a: 'Yes. Every specialist holds active accreditation with Elmhurst, Stroma, NICEIC, NAPIT, RICS or ATTMA, and their registration number is printed on every certificate we issue.' },
 ];
 
-export default function HomePage() {
-  const [openFaq, setOpenFaq] = useState(0);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
+/* ---------- Page ---------- */
+export default function ServicesPage() {
   return (
     <>
       <Navbar />
-
       <main>
-        {/* ================= HERO ================= */}
-        <section className="relative bg-navy pt-32 pb-0 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img
-              src="/images/bg.jpg"
-              alt="Manchester skyline at dusk"
-              className="w-full h-full object-cover"
+        <PageHero
+          center
+          eyebrow="OUR SERVICES"
+          title="Complete Property Compliance & Certification"
+          highlight="Services Across the UK"
+          intro="Whether you are putting a family home on the market, preparing a buy-to-let or HMO for new tenants, managing a commercial lease, or signing off a new-build plot with Building Control, Manchester Certify delivers all four core statutory services under one roof."
+          image="https://images.unsplash.com/photo-1657700819262-18792be64208?fm=jpg&q=80&w=2600&auto=format&fit=crop"
+          primary={{ href: '/booking', label: 'BOOK AN APPOINTMENT' }}
+          secondary={{ href: '/quote', label: 'GET A FIXED PRICE' }}
+          pills={['EPC', 'EICR', 'Floor Plans', 'Part L Air Testing', 'Landlord Bundles', 'HMO Plans', 'Commercial SBEM']}
+        />
+
+        {/* SERVICES GRID */}
+        <section className="bg-white py-24">
+          <div className="max-w-content mx-auto px-6">
+            <SectionHead
+              eyebrow="WHAT DO YOU NEED DONE?"
+              title="Choose Your Service"
+              intro="Four core services, each delivered by specialists accredited for that discipline."
             />
-            <div className="absolute inset-0 bg-navy/55" />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/10 to-transparent" />
-          </div>
-
-          <div className="relative z-10 max-w-content mx-auto px-6 pt-8 pb-20 md:pb-28 grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
-            <div>
-              <p className={`text-gold text-sm font-bold tracking-[0.3em] mb-5 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-                PROFESSIONAL. RELIABLE. CERTIFIED.
-              </p>
-              <h1 className={`font-sans text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white leading-[1.1] mb-6 transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-                Accredited Property Compliance
-                <br />
-                <span className="text-gold">&amp; Certification Across the UK</span>
-              </h1>
-              <p className={`text-white/90 text-lg max-w-xl mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-                Book fixed-price Energy Performance Certificates (EPCs), Electrical Installation Condition Reports (EICRs), RICS-standard floor plans, and Part L air tightness testing with vetted local assessors. Based in Manchester and serving homeowners, private landlords, letting agents, and commercial developers nationwide across Greater London, Manchester, Birmingham, Liverpool, Leeds, Sheffield, Cardiff, Bristol, Edinburgh, and Newcastle. Order online in under two minutes and receive your digital PDF certificate within 24 to 48 hours.
-              </p>
-
-              <div className={`flex flex-wrap gap-4 transition-all duration-700 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-                <Link href="/booking" className="inline-flex items-center gap-2 bg-gold text-navy font-bold text-sm tracking-wide px-8 py-4 rounded-md hover:bg-gold-light transition-all duration-300 shadow-lg shadow-black/20 hover:-translate-y-0.5">
-                  Book an Appointment
-                </Link>
-                <Link href="/quote" className="inline-flex items-center gap-2 border-2 border-white/50 text-white font-bold text-sm tracking-wide px-8 py-4 rounded-md hover:border-gold hover:text-gold hover:-translate-y-0.5 transition-all duration-300">
-                  Check Your Local Price
-                </Link>
-              </div>
-            </div>
-
-            <div className={`hidden lg:flex justify-center transition-all duration-1000 delay-300 ${mounted ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}>
-              <svg width="280" height="320" viewBox="0 0 260 300" fill="none" className="animate-float">
-                <defs>
-                  <linearGradient id="shieldEdge" x1="20" y1="10" x2="240" y2="290" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#FFF3DC" />
-                    <stop offset="50%" stopColor="#D69C4D" />
-                    <stop offset="100%" stopColor="#B87F35" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M130 10L240 50V150C240 220 190 270 130 290C70 270 20 220 20 150V50L130 10Z"
-                  stroke="url(#shieldEdge)"
-                  strokeWidth="4"
-                  fill="rgba(214,156,77,0.05)"
-                  className="drop-shadow-[0_0_22px_rgba(214,156,77,0.7)]"
-                />
-                <path
-                  d="M85 150l30 32 62-66"
-                  stroke="url(#shieldEdge)"
-                  strokeWidth="9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="drop-shadow-[0_0_16px_rgba(214,156,77,0.8)]"
-                />
-              </svg>
-            </div>
-          </div>
-
-          {/* ---- Services strip embedded at hero bottom ---- */}
-          <div className="relative z-10 max-w-content mx-auto px-6 -mt-6">
-            <div
-              className={`bg-navy-dark border-2 border-b-0 border-gold/60 rounded-t-2xl grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gold/30 transition-all duration-700 delay-500 ${
-                mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-              }`}
-            >
-              {services.map(({ code, title, desc, Icon }) => (
-                <div key={code} className="group p-8">
-                  <Icon size={38} strokeWidth={1.6} className="text-gold mb-5" />
-                  <p className="text-gold text-xs font-bold tracking-widest mb-1">{code}</p>
-                  <h3 className="text-white font-bold text-lg mb-3 leading-snug">{title}</h3>
-                  <p className="text-white/60 text-sm leading-relaxed mb-5">{desc}</p>
-                  <a href="#" className="inline-flex items-center gap-1.5 text-gold text-xs font-bold tracking-wide group-hover:gap-3 transition-all duration-300">
-                    LEARN MORE <ArrowRight size={14} />
-                  </a>
+            <div className="grid sm:grid-cols-2 gap-8">
+              {services.map(({ slug, code, title, desc, facts, Icon }) => (
+                <div key={slug} className="border border-navy/10 rounded-2xl p-8 hover:border-gold/50 hover:shadow-xl transition-all duration-300 group">
+                  <div className="w-16 h-16 rounded-full border-2 border-gold flex items-center justify-center mb-6 group-hover:bg-gold/10 transition-colors duration-300">
+                    <Icon size={30} strokeWidth={1.6} className="text-gold-dark" />
+                  </div>
+                  <p className="text-gold-dark text-xs font-bold tracking-widest mb-2">{code}</p>
+                  <h3 className="text-navy font-bold text-xl mb-3">{title}</h3>
+                  <p className="text-navy/60 text-sm leading-relaxed mb-5">{desc}</p>
+                  <ul className="space-y-2 mb-6">
+                    {facts.map((f) => (
+                      <li key={f} className="text-navy/70 text-sm flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={`/services/${slug}`} className="inline-flex items-center gap-1.5 text-navy font-bold text-sm hover:gap-3 transition-all duration-300">
+                    LEARN MORE <ArrowRight size={16} />
+                  </Link>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ================= ABOUT + WHY CHOOSE US ================= */}
+        {/* WHICH DO I NEED */}
+        <section className="bg-navy-dark py-24">
+          <div className="max-w-content mx-auto px-6">
+            <SectionHead
+              dark
+              eyebrow="NOT SURE WHAT YOU NEED?"
+              title="Which Certificates Do I Need?"
+              intro="Find your situation below to see what is legally required and what is worth adding."
+            />
+            <DataTable
+              dark
+              columns={['Your situation', 'Legally required', 'Recommended', 'When']}
+              rows={compare}
+            />
+          </div>
+        </section>
+
+        {/* BUNDLES */}
         <section className="bg-white py-24">
-          <div className="max-w-content mx-auto px-6 grid lg:grid-cols-[0.85fr_1.15fr] gap-16">
-            <div>
-              <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">ABOUT US</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy leading-tight mb-5">
-                Why Landlords, Homeowners &amp; Agents Trust Us
-              </h2>
-              <p className="text-navy/70 leading-relaxed mb-4">
-                Unlike national call-centre portals that pass your job to the cheapest subcontractor and add steep administration fees, you book directly with qualified local specialists.
-              </p>
-              <p className="text-navy/70 leading-relaxed mb-8">
-                Every report is checked twice before issue, we collect keys from your estate or letting agent at no extra cost, and our Admin-backed regional pricing shows your exact fee upfront before you confirm.
-              </p>
-              <Link href="/about" className="inline-block bg-navy text-white font-bold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-navy-light transition-colors duration-200">
-                LEARN MORE ABOUT US
+          <div className="max-w-content mx-auto px-6">
+            <SectionHead
+              eyebrow="BUNDLES & SAVINGS"
+              title="Book Together and Save Up to 15%"
+              intro="One appointment, one team, one set of reports. Ideal for landlords, agents and developers."
+            />
+            <CardGrid items={bundles} cols={4} />
+            <div className="text-center mt-12">
+              <Link href="/quote" className="inline-flex items-center gap-2 bg-navy text-white font-bold text-sm tracking-wide px-8 py-4 rounded hover:bg-navy-light transition-colors duration-200">
+                GET A BUNDLE PRICE <ArrowRight size={16} />
               </Link>
             </div>
+          </div>
+        </section>
 
-            <div>
-              <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-6">WHY CHOOSE US?</p>
-              <div className="grid sm:grid-cols-3 gap-x-8 gap-y-9">
-                {whyChooseUs.map(({ title, desc, Icon }) => (
-                  <div key={title} className="flex gap-3.5">
-                    <Icon size={26} strokeWidth={1.6} className="text-gold shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-navy font-bold text-sm mb-1">{title}</p>
-                      <p className="text-navy/60 text-xs leading-relaxed">{desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+        {/* HOW IT WORKS */}
+        <section className="bg-navy-dark py-24">
+          <div className="max-w-content mx-auto px-6">
+            <SectionHead
+              dark
+              eyebrow="SIMPLE PROCESS"
+              title="Booking Any Service Takes Minutes"
+            />
+            <Steps steps={steps} dark cols={4} />
+            <div className="text-center mt-12">
+              <Link href="/how-it-works" className="inline-flex items-center gap-2 bg-gold text-navy font-bold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-gold-light transition-colors duration-200">
+                SEE HOW IT WORKS <ArrowRight size={16} />
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* ================= STATS ================= */}
-        <section className="relative bg-navy-dark py-16 border-y border-white/10 overflow-hidden">
-          <div className="relative max-w-content mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-10">
-            {stats.map(({ label, value, suffix, Icon }) => (
-              <div key={label} className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0">
-                  <Icon size={26} strokeWidth={1.8} className="text-gold" />
-                </div>
-                <div>
-                  <span className="text-4xl sm:text-5xl font-extrabold text-white tabular-nums">{value}{suffix}</span>
-                  <p className="text-white/55 text-xs font-semibold tracking-wide mt-1">{label}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ================= FAQ ================= */}
+        {/* WHY CHOOSE US */}
         <section className="bg-white py-24">
-          <div className="max-w-content mx-auto px-6 max-w-3xl">
-            <div className="text-center mb-14">
-              <p className="text-gold-dark text-sm font-bold tracking-[0.3em] mb-3">FAQS</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Frequently Asked Questions</h2>
-            </div>
-
-            <div className="space-y-3">
-              {faqs.map((item, i) => {
-                const isOpen = openFaq === i;
-                return (
-                  <div key={item.q} className={`border rounded-lg overflow-hidden transition-colors duration-300 ${isOpen ? 'border-gold/50 bg-gold/[0.03]' : 'border-navy/10'}`}>
-                    <button onClick={() => setOpenFaq(isOpen ? -1 : i)} className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded={isOpen}>
-                      <span className="font-bold text-navy text-sm sm:text-base">{item.q}</span>
-                      <span className={`shrink-0 w-7 h-7 rounded-full border border-gold flex items-center justify-center transition-transform duration-300 ${isOpen ? 'rotate-45 bg-gold' : ''}`}>
-                        <Plus size={14} className={isOpen ? 'text-white' : 'text-gold'} />
-                      </span>
-                    </button>
-                    <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                      <div className="overflow-hidden">
-                        <p className="px-6 pb-5 text-navy/60 text-sm leading-relaxed">{item.a}</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= CONTACT ================= */}
-        <section className="bg-navy py-24">
-          <div className="max-w-content mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
+          <div className="max-w-content mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-gold text-sm font-bold tracking-[0.3em] mb-3">CONTACT US</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white mb-5 leading-tight">
-                Get In Touch With Our Team
+              <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">OUR GUARANTEE</p>
+              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy leading-tight mb-6">
+                Compliance Done Properly, Every Time
               </h2>
-              <p className="text-white/60 leading-relaxed mb-10 max-w-md">
-                Have a question or ready to book? Send us a message and one of our certified assessors will get back to you shortly.
-              </p>
-
-              <div className="space-y-6">
-                {[
-                  { label: 'Call Us', value: '020 7946 0958', Icon: Phone },
-                  { label: 'Email Us', value: 'info@manchestercertify.co.uk', Icon: Mail },
-                  { label: 'Visit Us', value: 'Manchester, United Kingdom', Icon: MapPin },
-                ].map(({ label, value, Icon }) => (
-                  <div key={label} className="flex items-center gap-4">
-                    <Icon size={22} strokeWidth={1.8} className="text-gold shrink-0" />
-                    <div>
-                      <p className="text-white/45 text-xs tracking-wide">{label}</p>
-                      <p className="text-white font-semibold text-sm">{value}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <CheckList
+                items={[
+                  'Fixed, transparent pricing on every service, no hidden fees',
+                  'Fully accredited, insured assessors for every job',
+                  'Fast turnaround, with same-day slots often available',
+                  'A single team you can call for any compliance need',
+                ]}
+              />
+              <Link href="/about" className="inline-flex items-center gap-2 bg-navy text-white font-bold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-navy-light transition-colors duration-200 mt-8">
+                MORE ABOUT US <ArrowRight size={16} />
+              </Link>
             </div>
-
-            <div className="bg-white rounded-xl p-8 shadow-2xl">
-              <form className="space-y-5">
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-navy text-xs font-bold tracking-wide mb-2">FULL NAME</label>
-                    <input type="text" className="w-full border border-navy/15 rounded px-4 py-3 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold transition-shadow" placeholder="John Smith" />
-                  </div>
-                  <div>
-                    <label className="block text-navy text-xs font-bold tracking-wide mb-2">PHONE</label>
-                    <input type="tel" className="w-full border border-navy/15 rounded px-4 py-3 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold transition-shadow" placeholder="07000 000000" />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-navy text-xs font-bold tracking-wide mb-2">EMAIL</label>
-                  <input type="email" className="w-full border border-navy/15 rounded px-4 py-3 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold transition-shadow" placeholder="you@example.com" />
-                </div>
-                <div>
-                  <label className="block text-navy text-xs font-bold tracking-wide mb-2">SERVICE NEEDED</label>
-                  <select className="w-full border border-navy/15 rounded px-4 py-3 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold transition-shadow">
-                    <option>EPC Certificate</option>
-                    <option>EICR Report</option>
-                    <option>Floor Plan</option>
-                    <option>Property Compliance</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-navy text-xs font-bold tracking-wide mb-2">MESSAGE</label>
-                  <textarea rows={4} className="w-full border border-navy/15 rounded px-4 py-3 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold resize-none transition-shadow" placeholder="Tell us about your property..." />
-                </div>
-                <button type="submit" className="w-full bg-gold text-navy font-bold text-sm tracking-wide py-4 rounded hover:bg-navy hover:text-white transition-colors duration-300">
-                  SEND MESSAGE
-                </button>
-              </form>
+            <div className="rounded-2xl overflow-hidden shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+                alt="Certified assessor at work"
+                className="w-full h-[420px] object-cover"
+              />
             </div>
           </div>
         </section>
-      </main>
 
+        <section className="bg-white pb-24">
+          <div className="max-w-content mx-auto px-6">
+            <CardGrid items={guarantee} cols="3x" />
+          </div>
+        </section>
+
+        {/* WHO WE HELP */}
+        <section className="bg-navy-dark py-24">
+          <div className="max-w-content mx-auto px-6">
+            <SectionHead dark eyebrow="WHO WE HELP" title="Built for Everyone Who Owns or Manages Property" />
+            <CardGrid items={who} cols={4} dark />
+          </div>
+        </section>
+
+        <StatsBand stats={stats} dark={false} />
+        <FaqSection title="Service Selection Questions Answered" faqs={faqs} />
+        <CTABanner
+          title="Not Sure Which Service You Need?"
+          text="Get in touch and we will point you toward exactly the right certificate for your situation."
+          primary={{ href: '/contact', label: 'CONTACT US' }}
+          secondary={{ href: '/booking', label: 'BOOK AN APPOINTMENT' }}
+        />
+      </main>
       <Footer />
     </>
   );

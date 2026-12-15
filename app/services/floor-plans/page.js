@@ -1,78 +1,97 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import {
-  CheckCircle2, ArrowRight, LayoutGrid, Home, Ruler, Building,
-  Plus, Users, FileCheck, Clock,
+  PageHero, SectionHead, CardGrid, CheckList, Steps, QuotePanel,
+  StatsBand, FaqSection, CTABanner,
+} from '@/components/PageParts';
+import {
+  ArrowRight, LayoutGrid, Home, Ruler, Building, Building2, Users, FileCheck,
+  Clock, PoundSterling, Scale, Eye, Camera, Gavel, ShieldCheck, Layers,
 } from 'lucide-react';
 
-function Counter({ value, suffix }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const started = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !started.current) {
-            started.current = true;
-            const duration = 1500;
-            const start = performance.now();
-            const step = (now) => {
-              const progress = Math.min((now - start) / duration, 1);
-              const eased = 1 - Math.pow(1 - progress, 3);
-              setCount(Math.floor(eased * value));
-              if (progress < 1) requestAnimationFrame(step);
-              else setCount(value);
-            };
-            requestAnimationFrame(step);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [value]);
-
-  return (
-    <span ref={ref} className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
-      {count}{suffix}
-    </span>
-  );
-}
-
+/* ---------- Data ---------- */
 const included = [
-  '2D floor plans to RICS measuring standards',
-  'Accurate room dimensions and total floor area (sq ft / sq m)',
+  '2D floor plans drawn to RICS measuring standards (IPMS / GIA)',
+  'Accurate room dimensions and total floor area in sq m and sq ft',
+  'Doors, windows, kitchens, bathrooms and stairs clearly marked',
   'Compass orientation and furniture layout on request',
-  'High-resolution files ready for property listings',
-  'Fast turnaround, most plans delivered within 48 hours',
-];
-
-const whoNeeds = [
-  { title: 'Estate Agents', desc: 'Listing-ready floor plans that help properties sell and let faster.', Icon: Home },
-  { title: 'Landlords', desc: 'Clear layouts for marketing lettings and satisfying tenant enquiries.', Icon: Building },
-  { title: 'Homeowners', desc: 'Planning a renovation or extension? Start with an accurate as-built plan.', Icon: Ruler },
+  'High-resolution PNG, JPG and vector PDF files ready for property portals',
+  'Custom agency logos and colours at no extra cost',
 ];
 
 const formats = [
-  { title: '2D Marketing Plans', desc: 'Portal studies show listings with a clear floor plan generate up to 30% more buyer and tenant enquiries.' },
-  { title: '3D Furnished Plans', desc: 'Finished PNG, JPG, and vector PDF files emailed within 24 to 48 hours.' },
-  { title: 'Council HMO Licensing Floor Plans', desc: 'Verifying statutory 6.51 m2 single and 10.22 m2 double bedroom minimums, FD30s fire doors, and smoke alarms.' },
-  { title: 'HM Land Registry Practice Guide 40 Lease Plans', desc: '1:100/1:200 scale with 1:1250 OS location map.' },
+  {
+    title: '2D Marketing Plans',
+    desc: 'The standard black-and-white or colour layout for Rightmove, Zoopla and brochures. Portal studies show listings with a clear floor plan generate up to 30% more buyer and tenant enquiries.',
+    bullets: ['Room sizes and total GIA', 'Branded to your agency', 'Delivered in 24 to 48 hours'],
+  },
+  {
+    title: '3D Furnished Plans',
+    desc: 'Furnished, colour-rendered views that help buyers picture the space and make a listing stand out.',
+    bullets: ['Furnished room renders', 'PNG, JPG and vector PDF', 'Delivered in 24 to 48 hours'],
+  },
+  {
+    title: 'Council HMO Licensing Plans',
+    desc: 'Plans prepared for HMO licence applications, verifying statutory minimum room sizes and fire safety layout.',
+    bullets: ['6.51 m2 single and 10.22 m2 double bedroom minimums', 'FD30s fire doors and escape routes', 'Smoke alarms and emergency lighting'],
+  },
+  {
+    title: 'HM Land Registry Lease Plans',
+    desc: 'Lease and transfer plans drawn to HM Land Registry Practice Guide 40 for registrable leases and title plans.',
+    bullets: ['1:100 / 1:200 scale', '1:1250 OS location map', 'Edging and colouring to HMLR rules'],
+  },
+];
+
+const whoNeeds = [
+  { title: 'Estate & Letting Agents', desc: 'Listing-ready floor plans that help properties sell and let faster, with your branding.', Icon: Home },
+  { title: 'Landlords & HMO Owners', desc: 'Clear layouts for marketing lettings, and council-ready plans for HMO licensing.', Icon: Building },
+  { title: 'Homeowners & Developers', desc: 'Planning a renovation, extension or sale? Start with an accurate as-built plan.', Icon: Ruler },
+  { title: 'Solicitors & Conveyancers', desc: 'Lease plans for registrable leases, drawn to Land Registry specification.', Icon: Gavel },
+];
+
+const planTypes = [
+  { title: '2D Plans', desc: 'A top-down diagram of room layout and sizes, used for planning, marketing and licensing.', Icon: LayoutGrid },
+  { title: '3D Plans', desc: 'A rendered, furnished view that helps people visualise the space before viewing.', Icon: Layers },
+  { title: 'Photography Bundles', desc: 'Combine a floor plan with property photography for a complete listing pack.', Icon: Camera },
+];
+
+const priceFactors = [
+  { title: 'Property Size', desc: 'Studio to 5+ bedroom homes. Larger properties take longer to measure and draw.', Icon: Home },
+  { title: 'Plan Type', desc: '2D, 3D furnished, HMO or Land Registry lease plans are each priced differently.', Icon: LayoutGrid },
+  { title: 'Photography', desc: 'Add 8 to 30 property photos to your plan as a combined package.', Icon: Camera },
+  { title: 'Location', desc: 'Prices vary by city. Your exact fixed fee is shown before you book.', Icon: Scale },
+];
+
+const prep = [
+  'Make sure the surveyor can reach every room, including cupboards and utility spaces',
+  'Move any items that block walls or corners where possible',
+  'Outdoor areas, garages and outbuildings are usually measured, so unlock them',
+  'Lofts are typically not measured unless converted to habitable space',
+  'Let us know about any unusual layouts, split levels or extensions in advance',
 ];
 
 const steps = [
-  { title: 'Book a Survey', desc: 'Arrange a convenient time for our surveyor to measure your property.' },
-  { title: 'On-Site Measuring', desc: 'Laser measurement of every room, typically 20-40 minutes.' },
-  { title: 'Plan Delivered', desc: 'Your finished floor plan lands in your inbox, ready to use.' },
+  { title: 'Book a Survey', desc: 'Arrange a convenient time for our surveyor. Same-day bookings are sometimes possible.' },
+  { title: 'On-Site Measuring', desc: 'Laser measurement of every room, typically 20 to 40 minutes. Larger family houses take around 45 minutes.' },
+  { title: 'Drawn & Checked', desc: 'Your plan is drawn to RICS measuring standards and checked before it is released.' },
+  { title: 'Plan Delivered', desc: 'Finished PNG, JPG and vector PDF files land in your inbox within 24 to 48 hours.' },
+];
+
+const limitations = [
+  'Plans are illustrations for identification purposes only and are not a measured survey',
+  'They should not be used for construction, planning applications or furniture purchases',
+  'Room sizes are taken at the widest points and may include recesses and fixtures',
+  'HMO and lease plans are drawn to the specific standard required by the authority',
+];
+
+const why = [
+  { title: 'RICS Standard', desc: 'Every plan follows RICS Property Measurement (IPMS / GIA) conventions.', Icon: ShieldCheck },
+  { title: 'Laser Accurate', desc: 'Leica laser distometers used on every survey for reliable measurements.', Icon: Ruler },
+  { title: 'Fast Turnaround', desc: 'Most plans delivered within 24 to 48 hours of the survey.', Icon: Clock },
+  { title: 'Bundle & Save', desc: 'Book with an EPC or EICR in one visit and save up to 15%.', Icon: PoundSterling },
 ];
 
 const stats = [
@@ -83,115 +102,73 @@ const stats = [
 ];
 
 const faqs = [
-  { q: 'How long does a floor plan survey take on-site?', a: 'Laser measuring takes 20 to 40 minutes for an average 1 to 4 bedroom home, with finished PNG, JPG, and vector PDF files emailed within 24 to 48 hours.' },
-  { q: 'What does RICS Property Measurement (GIA / IPMS) compliance mean?', a: 'It guarantees that internal floor areas, garages, and restricted head-height zones under 1.5m are measured consistently to Royal Institution of Chartered Surveyors standards.' },
-  { q: 'Can I combine a Floor Plan and an EPC in one appointment?', a: 'Yes. Our surveyor completes both during a single 45-minute visit, saving you money and ensuring your Rightmove floor area matches your EPC certificate.' },
-  { q: 'Do your HMO floor plans meet local council licensing rules?', a: 'Yes. Every HMO plan plots exact bedroom square metres, ceiling heights, fire escape routes, FD30s doors, emergency lighting, and interlinked detectors.' },
+  { q: 'Is a floor plan a legal requirement?', a: 'No. A floor plan is not a legal requirement for selling or letting a home, but it greatly improves marketing. HMO licence applications and registrable leases do require plans to a defined standard.' },
+  { q: 'How long does a floor plan survey take on-site?', a: 'Laser measuring takes 20 to 40 minutes for an average 1 to 4 bedroom home, and about 45 minutes for a larger family house. Multi-storey or unusual layouts can take longer. Finished files are emailed within 24 to 48 hours.' },
+  { q: 'What does RICS Property Measurement (GIA / IPMS) compliance mean?', a: 'It guarantees that internal floor areas, garages and restricted head-height zones under 1.5m are measured consistently to Royal Institution of Chartered Surveyors standards, so your area is reliable and comparable.' },
+  { q: 'Can I combine a Floor Plan and an EPC in one appointment?', a: 'Yes. Our surveyor completes both during a single visit of around 45 minutes, saving you money and ensuring the floor area on your listing matches your EPC certificate.' },
+  { q: 'Do your HMO floor plans meet local council licensing rules?', a: 'Yes. Every HMO plan plots exact bedroom square metres, ceiling heights, fire escape routes, FD30s doors, emergency lighting and interlinked detectors, to the standard councils expect.' },
+  { q: 'Can I reuse an old floor plan?', a: 'Most agents will not accept an old or home-drawn plan because of accuracy and accountability concerns. A fresh, professionally measured plan protects you and speeds up listing approval.' },
+  { q: 'Can I draw a floor plan myself?', a: 'You can, but accurate measuring is harder than it looks and many agents and portals reject plans that were not produced professionally. A laser-measured plan is usually quicker and more credible.' },
   { q: 'Do you provide editable CAD (.dwg) files and agency branding?', a: 'Yes. Custom estate agency logos and colours are included at no extra cost, and editable AutoCAD (.dwg / .dxf) files can be added during booking.' },
+  { q: 'What does a floor plan cost?', a: 'Pricing depends on property size, plan type, whether you want 3D and any photography. Use the instant price form on this page to see your exact fixed fee.' },
 ];
 
+/* ---------- Page ---------- */
 export default function FloorPlansPage() {
-  const [mounted, setMounted] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
-  useEffect(() => setMounted(true), []);
-
   return (
     <>
       <Navbar />
       <main>
-        {/* HERO */}
-<section className="relative bg-navy pt-32 pb-0 overflow-hidden min-h-[92vh] flex flex-col">
-  <div className="absolute inset-0 z-0">
-    <img
-      src="https://images.unsplash.com/photo-1608303588026-884930af2559?fm=jpg&q=80&w=2600&auto=format&fit=crop"
-      alt="Architectural blueprints on a desk"
-      className="w-full h-full object-cover"
-    />
-    <div className="absolute inset-0 bg-navy/65" />
-    <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/10 to-transparent" />
-  </div>
+        <PageHero
+          eyebrow="FLOOR PLAN SERVICES"
+          title="Accurate, Laser-Measured RICS Floor Plans"
+          highlight="That Sell & Let Properties Faster"
+          intro="A RICS-standard floor plan is a precision, laser-measured scale diagram showing room dimensions, layout flow, window and door positions and total Gross Internal Area (GIA) in square metres and square feet. We deliver four formats in 24 to 48 hours."
+          image="https://images.unsplash.com/photo-1608303588026-884930af2559?fm=jpg&q=80&w=2600&auto=format&fit=crop"
+          imageAlt="Architectural blueprints on a desk"
+          primary={{ href: '/booking', label: 'BOOK AN APPOINTMENT' }}
+          secondary={{ href: '/quote', label: 'GET A QUOTE' }}
+          Icon={LayoutGrid}
+          features={[
+            { label: 'RICS Standard', desc: 'Precise, industry-compliant measuring', Icon: Ruler },
+            { label: '2D & 3D Options', desc: 'Furnished renders available on request', Icon: LayoutGrid },
+            { label: '48hr Delivery', desc: 'High-res files ready for listings', Icon: Home },
+          ]}
+        />
 
-  <div className="relative z-10 flex-1 flex items-center max-w-content mx-auto px-6 w-full">
-    <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center w-full">
-      <div>
-        <p className={`text-gold text-sm font-bold tracking-[0.3em] mb-5 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          FLOOR PLAN SERVICES
-        </p>
-        <h1 className={`font-sans text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white mb-6 leading-tight transition-all duration-700 delay-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          Accurate, Laser-Measured RICS Floor Plans
-          <br />
-          <span className="text-gold">That Sell &amp; Let Properties Faster</span>
-        </h1>
-        <p className={`text-white/85 text-lg max-w-xl mb-9 leading-relaxed transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          A RICS-standard floor plan is a precision, laser-measured architectural scale diagram showing room dimensions, layout flow, window and door orientation, and total Gross Internal Area (GIA) in square metres and square feet. Portal studies show listings with a clear floor plan generate up to 30% more buyer and tenant enquiries. Our surveyors produce four formats within 24 to 48 hours (with dynamic regional pricing managed in Admin).
-        </p>
+        {/* INSTANT PRICE */}
+        <section className="bg-white pt-16 pb-8 px-6">
+          <QuotePanel
+            service="floor-plan"
+            title="Get Your Fixed Floor Plan Price in 60 Seconds"
+            intro="Choose your plan type and property size to see an exact fee, with optional 3D and photography."
+            fields={[
+              { name: 'plan', label: 'SERVICE', options: ['2D floor plan', '3D furnished plan', 'HMO licensing plan', 'Land Registry lease plan', 'Floor plan + photography'] },
+              { name: 'size', label: 'PROPERTY SIZE', options: ['Studio', '1 bedroom', '2 bedrooms', '3 bedrooms', '4 bedrooms', '5+ bedrooms', 'Commercial'] },
+              { name: 'photos', label: 'PHOTOS (OPTIONAL)', options: ['None', '8 photos', '15 photos', '20 photos', '30 photos'] },
+              { name: 'postcode', label: 'POSTCODE', placeholder: 'M1 1AA' },
+            ]}
+          />
+        </section>
 
-        <div className={`flex flex-wrap gap-4 transition-all duration-700 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <Link href="/booking" className="inline-flex items-center gap-2 bg-gold text-navy font-bold text-sm tracking-wide px-8 py-4 rounded-md hover:bg-gold-light transition-colors duration-300">
-            BOOK AN APPOINTMENT <ArrowRight size={16} />
-          </Link>
-          <Link href="/quote" className="inline-flex items-center gap-2 border-2 border-white/50 text-white font-bold text-sm tracking-wide px-8 py-4 rounded-md hover:border-gold hover:text-gold transition-colors duration-300">
-            GET A QUOTE
-          </Link>
-        </div>
-      </div>
-
-      <div className={`hidden lg:flex justify-center transition-all duration-1000 delay-300 ${mounted ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}>
-        <div className="w-56 h-56 rounded-full border-2 border-gold/60 flex items-center justify-center bg-white/5 animate-float">
-          <LayoutGrid size={90} strokeWidth={1.3} className="text-gold" />
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {/* Feature strip, plain, dominant icon + text, no card background */}
-  <div className="relative z-10 max-w-content mx-auto px-6 pb-14">
-    <div
-      className={`grid sm:grid-cols-3 gap-8 transition-all duration-700 delay-500 ${
-        mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-      }`}
-    >
-      {[
-        { label: 'RICS Standard', desc: 'Precise, industry-compliant measuring', Icon: Ruler },
-        { label: '2D & 3D Options', desc: 'Furnished renders available on request', Icon: LayoutGrid },
-        { label: '48hr Delivery', desc: 'High-res files ready for listings', Icon: Home },
-      ].map(({ label, desc, Icon }) => (
-        <div key={label} className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full border-2 border-gold flex items-center justify-center shrink-0 bg-gold/5">
-            <Icon size={26} strokeWidth={1.8} className="text-gold" />
-          </div>
-          <div>
-            <p className="text-white font-bold text-base">{label}</p>
-            <p className="text-white/60 text-sm">{desc}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-        {/* WHAT'S INCLUDED */}
+        {/* WHAT IS A FLOOR PLAN + INCLUDED */}
         <section className="bg-white py-24">
           <div className="max-w-content mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">WHAT'S INCLUDED</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy leading-tight mb-6">
+              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy leading-tight mb-5">
                 Listing-Ready Plans, Every Time
               </h2>
-              <div className="space-y-4">
-                {included.map((item) => (
-                  <div key={item} className="flex items-start gap-3">
-                    <CheckCircle2 size={22} className="text-gold-dark shrink-0 mt-0.5" />
-                    <p className="text-navy/70">{item}</p>
-                  </div>
-                ))}
-              </div>
+              <p className="text-navy/65 leading-relaxed mb-6">
+                A floor plan shows buyers and tenants how a property flows before they visit. It is now treated as just as important as professional photography, and many portals expect one with every listing.
+              </p>
+              <CheckList items={included} />
             </div>
             <div className="bg-navy-dark rounded-2xl p-10">
               <LayoutGrid size={32} className="text-gold mb-4" />
               <h3 className="text-white font-bold text-2xl mb-3">Bundle &amp; Save</h3>
               <p className="text-white/60 mb-6 leading-relaxed">
-                Combine your floor plan with an EPC or EICR booking and save on our full compliance package.
+                Combine your floor plan with an EPC or EICR booking in one visit. It reduces disruption, keeps floor areas consistent across documents and saves up to 15% on our full compliance package.
               </p>
               <Link href="/services/compliance" className="inline-flex items-center gap-2 bg-gold text-navy font-bold text-sm tracking-wide px-6 py-3.5 rounded hover:bg-gold-light transition-colors duration-200">
                 VIEW COMPLIANCE PACKAGE <ArrowRight size={16} />
@@ -203,122 +180,103 @@ export default function FloorPlansPage() {
         {/* FORMATS */}
         <section className="bg-white py-24 border-t border-navy/5">
           <div className="max-w-content mx-auto px-6">
-            <div className="text-center max-w-xl mx-auto mb-16">
-              <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">CHOOSE YOUR FORMAT</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Plans Built Around Your Needs</h2>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {formats.map((f) => (
-                <div key={f.title} className="border border-navy/10 rounded-xl p-7">
-                  <h3 className="text-navy font-bold text-lg mb-3">{f.title}</h3>
-                  <p className="text-navy/60 text-sm leading-relaxed">{f.desc}</p>
-                </div>
-              ))}
-            </div>
+            <SectionHead eyebrow="CHOOSE YOUR FORMAT" title="Plans Built Around Your Needs" />
+            <CardGrid items={formats} cols={4} />
           </div>
         </section>
 
         {/* WHO NEEDS IT */}
         <section className="bg-navy-dark py-24">
           <div className="max-w-content mx-auto px-6">
-            <div className="text-center max-w-xl mx-auto mb-16">
-              <p className="text-gold text-sm font-bold tracking-[0.3em] mb-3">WHO NEEDS A FLOOR PLAN</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white">Is This Service For You?</h2>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-8">
-              {whoNeeds.map(({ title, desc, Icon }) => (
-                <div key={title} className="bg-white/[0.03] border border-white/10 rounded-xl p-7">
-                  <Icon size={30} strokeWidth={1.6} className="text-gold mb-5" />
-                  <h3 className="text-white font-bold text-lg mb-3">{title}</h3>
-                  <p className="text-white/55 text-sm leading-relaxed">{desc}</p>
-                </div>
-              ))}
-            </div>
+            <SectionHead dark eyebrow="WHO NEEDS A FLOOR PLAN" title="Is This Service For You?" />
+            <CardGrid items={whoNeeds} cols={4} dark />
+          </div>
+        </section>
+
+        {/* PLAN TYPES */}
+        <section className="bg-white py-24">
+          <div className="max-w-content mx-auto px-6">
+            <SectionHead
+              eyebrow="2D, 3D & MORE"
+              title="Types of Floor Plan Explained"
+              intro="Most listings use a 2D plan. Add a 3D render or photography to make a property stand out online."
+            />
+            <CardGrid items={planTypes} cols={3} />
           </div>
         </section>
 
         {/* PROCESS */}
+        <section className="bg-white py-24 border-t border-navy/5">
+          <div className="max-w-content mx-auto px-6">
+            <SectionHead eyebrow="THE PROCESS" title="From Booking to Finished Plan" />
+            <Steps steps={steps} cols={4} />
+          </div>
+        </section>
+
+        {/* PREP + LIMITATIONS */}
+        <section className="bg-navy-dark py-24">
+          <div className="max-w-content mx-auto px-6 grid lg:grid-cols-2 gap-16">
+            <div>
+              <p className="text-gold text-sm font-bold tracking-[0.25em] mb-3">BEFORE THE VISIT</p>
+              <h2 className="font-sans text-3xl font-extrabold text-white leading-tight mb-6">How to Prepare for Your Appointment</h2>
+              <CheckList items={prep} dark />
+            </div>
+            <div>
+              <p className="text-gold text-sm font-bold tracking-[0.25em] mb-3">GOOD TO KNOW</p>
+              <h2 className="font-sans text-3xl font-extrabold text-white leading-tight mb-6">What a Floor Plan Is (and Is Not)</h2>
+              <CheckList items={limitations} dark />
+            </div>
+          </div>
+        </section>
+
+        {/* PRICING */}
         <section className="bg-white py-24">
           <div className="max-w-content mx-auto px-6">
-            <div className="text-center max-w-xl mx-auto mb-16">
-              <p className="text-gold-dark text-sm font-bold tracking-[0.25em] mb-3">THE PROCESS</p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Three Simple Steps</h2>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-8">
-              {steps.map((s, i) => (
-                <div key={s.title} className="text-center">
-                  <div className="w-14 h-14 rounded-full bg-navy text-gold font-extrabold text-xl flex items-center justify-center mx-auto mb-5">
-                    {i + 1}
-                  </div>
-                  <h3 className="text-navy font-bold text-lg mb-3">{s.title}</h3>
-                  <p className="text-navy/60 text-sm leading-relaxed">{s.desc}</p>
-                </div>
-              ))}
+            <SectionHead
+              eyebrow="FLOOR PLAN COST BY UK LOCATION"
+              title="How Much Does a Floor Plan Cost?"
+              intro="You see one fixed fee before you book, calculated from the factors below."
+            />
+            <CardGrid items={priceFactors} cols={4} />
+            <div className="text-center mt-12">
+              <Link href="/quote" className="inline-flex items-center gap-2 bg-navy text-white font-bold text-sm tracking-wide px-8 py-4 rounded hover:bg-navy-light transition-colors duration-200">
+                CHECK YOUR LOCAL PRICE <ArrowRight size={16} />
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* STATS */}
-                <section className="bg-navy-dark py-20 border-y border-white/10">
-                  <div className="max-w-content mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-10">
-                    {stats.map(({ value, suffix, label, Icon }) => (
-                      <div key={label} className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0">
-                          <Icon size={26} strokeWidth={1.8} className="text-gold-dark" />
-                        </div>
-                        <div>
-                          <Counter value={value} suffix={suffix} />
-                          <p className="text-white/55 text-xs font-semibold tracking-wide mt-1">{label}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {/* FAQ */}
-                <section className="bg-white py-24">
-                          <div className="max-w-content mx-auto px-6 max-w-3xl">
-                            <div className="text-center mb-14">
-                              <p className="text-gold-dark text-sm font-bold tracking-[0.3em] mb-3">FAQS</p>
-                              <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-navy">Frequently Asked Questions About Floor Plans</h2>
-                            </div>
-                            <div className="space-y-3">
-                              {faqs.map((item, i) => {
-                                const isOpen = openFaq === i;
-                                return (
-                                  <div key={item.q} className={`border rounded-lg overflow-hidden transition-colors duration-300 ${isOpen ? 'border-gold/50 bg-gold/[0.03]' : 'border-navy/10'}`}>
-                                    <button onClick={() => setOpenFaq(isOpen ? -1 : i)} className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded={isOpen}>
-                                      <span className="font-bold text-navy text-sm sm:text-base">{item.q}</span>
-                                      <span className={`shrink-0 w-7 h-7 rounded-full border border-gold flex items-center justify-center transition-transform duration-300 ${isOpen ? 'rotate-45 bg-gold' : ''}`}>
-                                        <Plus size={14} className={isOpen ? 'text-white' : 'text-gold'} />
-                                      </span>
-                                    </button>
-                                    <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                                      <div className="overflow-hidden">
-                                        <p className="px-6 pb-5 text-navy/60 text-sm leading-relaxed">{item.a}</p>
-                                      </div>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        </section>
-
-        {/* CTA BANNER */}
-        <section className="bg-navy py-20">
-          <div className="max-w-content mx-auto px-6 text-center">
-            <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white mb-4">
-              Get a Floor Plan That Does Your Listing Justice
-            </h2>
-            <p className="text-white/60 max-w-xl mx-auto mb-8">
-              Book a measuring survey and have your plan ready within 48 hours.
-            </p>
-            <Link href="/booking" className="inline-flex items-center gap-2 bg-gold text-navy font-bold text-sm tracking-wide px-8 py-4 rounded-md hover:bg-gold-light transition-colors duration-300">
-              BOOK AN APPOINTMENT <ArrowRight size={16} />
-            </Link>
+        {/* WHY US */}
+        <section className="bg-white py-20 border-t border-navy/5">
+          <div className="max-w-content mx-auto px-6">
+            <SectionHead eyebrow="WHY CHOOSE US" title="Measured Properly, Delivered Fast" />
+            <CardGrid items={why} cols={4} />
           </div>
         </section>
+
+        {/* RELATED */}
+        <section className="bg-white pb-20">
+          <div className="max-w-content mx-auto px-6">
+            <SectionHead eyebrow="RELATED SERVICES" title="Complete Your Listing Pack" />
+            <CardGrid
+              cols={3}
+              items={[
+                { title: 'EPC Certificates', desc: 'Required before marketing. Booked in the same visit as your plan.', Icon: Home, href: '/services/epc', cta: 'VIEW EPC' },
+                { title: 'EICR Reports', desc: '5-year electrical safety reports for landlords and HMOs.', Icon: FileCheck, href: '/services/eicr', cta: 'VIEW EICR' },
+                { title: 'Property Photography', desc: 'Add 8 to 30 photos to your plan as a combined package.', Icon: Eye, href: '/quote', cta: 'GET A QUOTE' },
+              ]}
+            />
+          </div>
+        </section>
+
+        <StatsBand stats={stats} />
+        <FaqSection title="Frequently Asked Questions About Floor Plans" faqs={faqs} />
+        <CTABanner
+          title="Get a Floor Plan That Does Your Listing Justice"
+          text="Book a measuring survey and have your plan ready within 48 hours."
+          primary={{ href: '/booking', label: 'BOOK AN APPOINTMENT' }}
+          secondary={{ href: '/quote', label: 'GET A QUOTE' }}
+        />
       </main>
       <Footer />
     </>
